@@ -380,3 +380,14 @@ Where the requirements are silent or ambiguous, ShopLab does the simplest determ
 - **Layout**: the page container is 80rem wide. The header is not sticky. On wide screens the cart summary and the checkout summary stay in view while the page scrolls, as before. Product grids show two columns on a phone.
 - **Decoration**: icons, illustrations, the sale tag on a discounted card, review avatars and rating bars are CSS only, with no text and no accessible name. The wishlist heart sits on the top corner of a card's picture and is always visible.
 - **Motion**: short fades and a hover zoom on card pictures, all off when the system asks for reduced motion.
+
+## Phase 10: UI refinements
+
+- **Unchanged**: routes, query parameters, test ids, roles, accessible names, page titles, list and table order and timings. The only new text is the footer line "ShopLab: everyday products, illustrated." and, on the product page under the buy box, a plain list: "Secure checkout", "30-day returns", "Ships in 2–3 days" (no test ids, not interactive). These are notes only; the store's behaviour does not depend on them.
+- **Phone header**: below 48rem, Menu, the logo and the account links (icon above a visible label) share the first row and the search fills the second. Guests fit on one row from 320px, a logged-in customer from 360px; the admin's five links share it from about 450px and wrap under the logo below that rather than scrolling sideways. Tab order is the same as before.
+- **Home on phones**: the hero is shorter with a small corner illustration, so the flash sale and the first category tiles show on the first screen.
+- **Product page**: from 64rem wide (and at least 45rem tall) the title, price and buy box stay in view while the gallery scrolls, within the top section only; they never cover the tabs or the footer. A short closing rule follows the tabs.
+- **Category bar**: centred on wide screens; the category the listing is filtered by (or "All products" on an unfiltered listing) is underlined in orange. The last two mega-menu panels open towards the left so they stay on screen. The phone drawer marks the current entry with a bar on its left.
+- **Buttons**: one primary colour for every primary action; disabled buttons are grey with readable text.
+- **Footer**: logo, brand line, links and back-to-top on one row on wide screens, the demo notice and a row of generic card shapes (decorative, no real brands) under a divider; the background glow and dots are CSS only.
+- **Favicon**: `/favicon.svg`, with `/favicon-32.png` and `/apple-touch-icon.png`.
