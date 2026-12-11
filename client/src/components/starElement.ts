@@ -4,8 +4,8 @@ export const STAR_ELEMENT_TAG = 'shoplab-stars';
 
 const TEMPLATE_STYLE = `
   :host { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.9rem; font-family: inherit; }
-  .stars { color: #b45309; letter-spacing: 0.05em; }
-  .empty { color: #9ca3af; }
+  .stars { color: #c2680a; letter-spacing: 0.05em; }
+  .empty { color: #b4b8c8; }
   .value { color: var(--color-muted, #4b5563); }
 `;
 

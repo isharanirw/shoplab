@@ -3,7 +3,22 @@
 }
 
 .title {
-  font-size: 1.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  font-size: var(--text-xl);
+}
+
+.title::before {
+  content: '';
+  flex: none;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 50%;
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b91c1c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5'/%3E%3C/svg%3E")
+      center / 1.35rem no-repeat,
+    var(--color-danger-bg);
 }
 
 .error {
@@ -16,7 +31,7 @@
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 0.75rem;
-  margin-top: 1.25rem;
+  margin-top: 1.5rem;
 }
 
 .actions .danger {

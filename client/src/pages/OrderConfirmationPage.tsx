@@ -7,6 +7,7 @@ import { useFetch } from '../hooks/useFetch';
 import { shortDate } from '../lib/delivery';
 import { formatDate, formatPrice } from '../lib/format';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
+import statusStyles from '../components/StatusPage.module.css';
 import styles from './OrderConfirmationPage.module.css';
 
 /** /orders/:id/confirmation: what the shopper sees right after placing an order. */
@@ -18,7 +19,7 @@ export function OrderConfirmationPage() {
 
   if (!validId || (result.status === 'error' && (result.error.status === 404 || result.error.status === 400))) {
     return (
-      <section aria-labelledby="order-heading" data-testid="order-not-found">
+      <section aria-labelledby="order-heading" className={statusStyles.page} data-testid="order-not-found">
         <h1 id="order-heading">Order not found</h1>
         <p>We could not find that order in your account.</p>
         <p>

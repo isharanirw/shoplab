@@ -207,7 +207,7 @@ export function PurchasePanel({ product, idPrefix }: PurchasePanelProps) {
 
       <button
         type="button"
-        className="btn btn-primary"
+        className="btn btn-primary btn-cta"
         disabled={!state.canAdd || adding}
         aria-describedby={!state.canAdd && state.reason ? reasonId : undefined}
         onClick={() => void handleAdd()}

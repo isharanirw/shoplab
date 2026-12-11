@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 560 420" width="560" height="420">
+<circle cx="300" cy="205" r="190" fill="#ffffff" opacity="0.09"/>
+<circle cx="300" cy="205" r="140" fill="#ffffff" opacity="0.10"/>
+<circle cx="508" cy="72" r="26" fill="#ffb454"/>
+<circle cx="76" cy="124" r="11" fill="#7ee0d2"/>
+<circle cx="512" cy="300" r="9" fill="#ff8a65"/>
+<path d="M92 52l6 15 15 6-15 6-6 15-6-15-15-6 15-6z" fill="#ffe3a3"/>
+<path d="M430 30l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#ffffff" opacity="0.8"/>
+<ellipse cx="295" cy="372" rx="235" ry="18" fill="#0d1033" opacity="0.28"/>
+<rect x="60" y="332" width="470" height="40" rx="10" fill="#eef0fd"/>
+<rect x="60" y="332" width="470" height="12" rx="6" fill="#ffffff"/>
+<g>
+<path d="M148 168v-20a40 40 0 0 1 80 0v20" fill="none" stroke="#ffd9c7" stroke-width="10" stroke-linecap="round"/>
+<path d="M112 162h152l-10 160a10 10 0 0 1-10 10H132a10 10 0 0 1-10-10z" fill="#e8591f"/>
+<path d="M112 162h152l-2 26H114z" fill="#c2410c"/>
+<circle cx="188" cy="248" r="34" fill="#fff1e8"/>
+<path d="M172 249l12 12 22-24" fill="none" stroke="#c2410c" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+</g>
+<g>
+<rect x="276" y="222" width="132" height="110" rx="8" fill="#7ee0d2"/>
+<rect x="268" y="204" width="148" height="30" rx="8" fill="#a6ece2"/>
+<rect x="330" y="204" width="24" height="128" fill="#2a8f86"/>
+<path d="M342 204c-30-42-62-18-34 0zM342 204c30-42 62-18 34 0z" fill="#2a8f86"/>
+</g>
+<g>
+<path d="M322 140v-14a58 58 0 0 1 116 0v14" fill="none" stroke="#dfe2fb" stroke-width="11" stroke-linecap="round"/>
+<rect x="306" y="128" width="34" height="58" rx="15" fill="#ffffff"/>
+<rect x="420" y="128" width="34" height="58" rx="15" fill="#ffffff"/>
+<rect x="332" y="138" width="12" height="38" rx="6" fill="#2b2f7e"/>
+<rect x="416" y="138" width="12" height="38" rx="6" fill="#2b2f7e"/>
+</g>
+<g>
+<path d="M432 258h72l-8 74h-56z" fill="#ffb454"/>
+<path d="M428 250h80v16h-80z" fill="#f59e2c"/>
+<path d="M468 250c-4-34-30-42-44-34 6 24 24 34 44 34zM468 250c2-46 26-62 46-56 0 30-18 52-46 56z" fill="#38a169"/>
+</g>
+<g>
+<rect x="80" y="296" width="92" height="18" rx="4" fill="#ffb454"/>
+<rect x="88" y="314" width="96" height="18" rx="4" fill="#ffffff"/>
+<rect x="88" y="319" width="96" height="4" fill="#c9cdf3"/>
+</g>
+</svg>

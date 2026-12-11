@@ -419,7 +419,7 @@ function CheckoutFlow({ cart, countries, saved }: FlowProps) {
                     </button>
                   )}
                   {step === 4 && (
-                    <button type="button" className="btn btn-primary" disabled={placing} onClick={() => void placeOrder()} data-testid="place-order">
+                    <button type="button" className="btn btn-primary btn-cta" disabled={placing} onClick={() => void placeOrder()} data-testid="place-order">
                       Place order
                     </button>
                   )}

@@ -2,24 +2,26 @@
   position: fixed;
   inset: 0;
   z-index: 100;
-  background: rgba(17, 24, 39, 0.6);
+  background: rgba(23, 26, 53, 0.6);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 1rem;
   overflow-y: auto;
+  animation: fade-in 0.12s ease-out;
 }
 
+/* A dialog hugs its content (the quick view is wide, a confirmation is narrow). */
 .dialog {
   position: relative;
   width: 100%;
-  max-width: 44rem;
+  max-width: 46rem;
   max-height: calc(100vh - 2rem);
   overflow-y: auto;
   background: var(--color-surface);
-  border-radius: var(--radius);
-  padding: 1.5rem;
-  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+  border-radius: var(--radius-lg);
+  padding: 1.75rem;
+  box-shadow: var(--shadow-lg);
 }
 
 .dialog:focus {
@@ -33,4 +35,16 @@
   height: 0;
   overflow: hidden;
   outline: none;
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop {
+    animation: none;
+  }
 }

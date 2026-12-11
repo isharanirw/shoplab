@@ -68,7 +68,7 @@ export function HomePage() {
         {categories.status === 'success' && (
           <ul className={styles.categoryList} data-testid="category-links">
             {categories.data.data.map((c) => (
-              <li key={c.name}>
+              <li key={c.name} data-category={c.name}>
                 <Link to={categoryHref(c.name)} className={styles.categoryLink}>
                   {c.name}
                 </Link>

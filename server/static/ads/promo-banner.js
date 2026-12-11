@@ -33,11 +33,11 @@
     style.id = 'shoplab-promo-style';
     style.textContent =
       '.shoplab-promo{position:fixed;top:50%;left:50%;transform:translate(-50%,-50%);z-index:1000;width:min(26rem,calc(100vw - 2rem));' +
-      'background:#fffbeb;color:#1f2937;border:2px solid #b45309;border-radius:12px;padding:1.25rem 1.5rem;box-shadow:0 12px 40px rgba(0,0,0,.35);font-family:system-ui,sans-serif}' +
+      'background:#fff7ef;color:#1b1e2e;border:2px solid #c2410c;border-radius:12px;padding:1.25rem 1.5rem;box-shadow:inset 0 6px 0 #c2410c,0 18px 48px rgba(23,26,53,.4);font-family:system-ui,sans-serif}' +
       '.shoplab-promo h2{margin:0 2rem .5rem 0;font-size:1.25rem}' +
       '.shoplab-promo p{margin:0 0 .75rem}' +
-      '.shoplab-promo a{display:inline-block;background:#1d4ed8;color:#fff;padding:.5rem 1rem;border-radius:8px;text-decoration:none;font-weight:600}' +
-      '.shoplab-promo button{position:absolute;top:.5rem;right:.5rem;width:2rem;height:2rem;border:0;border-radius:50%;background:#e5e7eb;color:#1f2937;font-size:1rem;cursor:pointer}';
+      '.shoplab-promo a{display:inline-block;background:#3538a8;color:#fff;padding:.5rem 1rem;border-radius:8px;text-decoration:none;font-weight:600}' +
+      '.shoplab-promo button{position:absolute;top:.5rem;right:.5rem;width:2rem;height:2rem;border:0;border-radius:50%;background:#ffe4d1;color:#1b1e2e;font-size:1rem;cursor:pointer}';
     document.head.appendChild(style);
   }
 

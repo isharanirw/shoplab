@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { KeyboardEvent } from 'react';
+import type { CSSProperties, KeyboardEvent } from 'react';
 import { Link, useLocation, useParams } from 'react-router-dom';
 import { api } from '../api/client';
 import type { ListResponse, ProductDetail, Review } from '../api/types';
@@ -18,6 +18,7 @@ import { formatDate, pluralise } from '../lib/format';
 import { totalPagesOf } from '../lib/pagination';
 import { useDocumentTitle } from '../lib/useDocumentTitle';
 import styles from './ProductDetailPage.module.css';
+import statusStyles from '../components/StatusPage.module.css';
 
 type TabId = 'description' | 'specs' | 'reviews';
 
@@ -56,7 +57,7 @@ export function ProductDetailPage() {
 function ProductNotFound() {
   useDocumentTitle('Product not found');
   return (
-    <section aria-labelledby="not-found-heading" data-testid="product-not-found">
+    <section aria-labelledby="not-found-heading" className={statusStyles.page} data-testid="product-not-found">
       <h1 id="not-found-heading">Product not found</h1>
       <p>We could not find that product. It may have been removed.</p>
       <p>
@@ -241,7 +242,7 @@ function ReviewsTab({ product, onReviewPosted }: { product: ProductDetail; onRev
       {product.rating.count > 0 && (
         <ul className={styles.distribution} aria-label="Reviews by rating">
           {([5, 4, 3, 2, 1] as const).map((n) => (
-            <li key={n}>
+            <li key={n} style={{ '--share': `${(product.ratingDistribution[String(n) as '1' | '2' | '3' | '4' | '5'] / product.rating.count) * 100}%` } as CSSProperties}>
               {pluralise(n, 'star')}: {product.ratingDistribution[String(n) as '1' | '2' | '3' | '4' | '5']}
             </li>
           ))}

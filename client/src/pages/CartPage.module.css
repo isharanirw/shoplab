@@ -1,25 +1,36 @@
 .empty {
-  max-width: 28rem;
-  margin: 1.5rem 0;
-  padding: 1.5rem;
+  max-width: 34rem;
+  margin: 1.5rem auto;
+  padding: 2rem 1.5rem 2.25rem;
+  text-align: center;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
+}
+
+.empty::before {
+  content: '';
+  display: block;
+  height: 8rem;
+  margin-bottom: 1rem;
+  background: url('/art/empty-bag.svg') center / contain no-repeat;
 }
 
 .emptyTitle {
-  font-size: 1.2rem;
-  font-weight: 700;
+  font-size: var(--text-xl);
+  font-weight: 800;
+  color: var(--color-ink);
   margin-top: 0;
 }
 
 .mergeNotice {
   margin: 0 0 1rem;
-  padding: 0.75rem 1rem;
-  background: #eff6ff;
-  border: 1px solid #93c5fd;
+  padding: 0.85rem 1.1rem;
+  background: var(--color-primary-soft);
+  border: 1px solid var(--color-primary-line);
   border-radius: var(--radius);
-  color: #1e3a8a;
+  color: var(--color-primary-hover);
 }
 
 .mergeNotice p {
