@@ -30,6 +30,9 @@
   --color-success-line: #a7e3bb;
   --color-notice-bg: #171a35;
   --color-notice-text: #eef0fd;
+  --color-disabled-bg: #eceef4;
+  --color-disabled-line: #d3d6e2;
+  --color-disabled-text: #5d6378;
 
   /* Type scale. */
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -186,12 +189,10 @@ img {
   color: var(--color-primary-hover);
 }
 
-.btn:disabled,
-.btn[aria-disabled='true'] {
-  opacity: 0.5;
-  cursor: not-allowed;
-}
-
+/*
+ * Primary actions (add to cart, check out, next, place order, save) share one indigo fill everywhere.
+ * The orange accent is kept for prices, sale badges and the flash sale, never for buttons.
+ */
 .btn-primary {
   background: var(--color-primary);
   border-color: var(--color-primary);
@@ -205,25 +206,32 @@ img {
   box-shadow: var(--shadow-md);
 }
 
+/* Disabled: a flat grey fill with readable grey text (no transparency), the same for every button. */
+.btn:disabled,
+.btn[aria-disabled='true'] {
+  background: var(--color-disabled-bg);
+  border-color: var(--color-disabled-line);
+  color: var(--color-disabled-text);
+  box-shadow: none;
+  cursor: not-allowed;
+}
+
 .btn-small {
   min-height: 2.25rem;
   padding: 0.35rem 0.8rem;
   font-size: var(--text-sm);
 }
 
-/* The main call to action of a page (add to cart, check out, place order). */
+/* The main call to action of a page (add to cart, check out, place order): the primary colour, larger. */
 .btn.btn-cta {
-  background: var(--color-accent);
-  border-color: var(--color-accent);
-  color: #ffffff;
   min-height: 3.1rem;
   font-size: 1.05rem;
+  box-shadow: 0 4px 12px rgba(53, 56, 168, 0.22);
 }
 
-.btn.btn-cta:hover:not(:disabled):not([aria-disabled='true']) {
-  background: var(--color-accent-hover);
-  border-color: var(--color-accent-hover);
-  color: #ffffff;
+.btn.btn-cta:disabled,
+.btn.btn-cta[aria-disabled='true'] {
+  box-shadow: none;
 }
 
 /* Form controls */
