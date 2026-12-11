@@ -91,8 +91,8 @@
   margin: 0 0 1.25rem;
 }
 
-/* The buy box: the purchase panel is the last block of the information column. */
-.info > :last-child {
+/* The buy box: the purchase panel is the only div in the information column. */
+.info > div {
   background: var(--color-surface);
   border: 1px solid var(--color-border);
   border-radius: var(--radius-lg);
@@ -100,11 +100,64 @@
   padding: 1.35rem;
 }
 
+/* Reassurance notes under the buy box: plain text, icons are CSS masks. */
+.trust {
+  list-style: none;
+  margin: 1rem 0 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  color: var(--color-muted);
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.trust li {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.trust li::before {
+  content: '';
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  border-radius: 50%;
+  background: var(--trust-icon) center / 1rem no-repeat var(--color-primary-soft);
+}
+
+.trustSecure {
+  --trust-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233538a8' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E");
+}
+
+.trustReturns {
+  --trust-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233538a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 2.3-5.6M4 4v4.5h4.5'/%3E%3C/svg%3E");
+}
+
+.trustShips {
+  --trust-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233538a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7'/%3E%3Ccircle cx='7' cy='17.5' r='1.8'/%3E%3Ccircle cx='17' cy='17.5' r='1.8'/%3E%3C/svg%3E");
+}
+
 @media (min-width: 48rem) {
   .top {
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     gap: 2.5rem;
     align-items: start;
+  }
+}
+
+/*
+ * Wide screens: the information column stays in view while the gallery scrolls past. It is sticky only
+ * inside the top grid, so it never reaches the tabs or the footer. The height condition keeps the
+ * gallery (at most about 44rem tall) within the viewport, so the column can never be pinned with its
+ * lower part (Add to cart, notices) out of reach.
+ */
+@media (min-width: 64rem) and (min-height: 45rem) {
+  .info {
+    position: sticky;
+    top: 1rem;
   }
 }
 
@@ -163,6 +216,19 @@
   border-radius: 0 0 var(--radius-lg) var(--radius-lg);
   box-shadow: var(--shadow-sm);
   padding: 1.5rem;
+  min-height: 11rem;
+}
+
+/* A closing flourish so the page ends deliberately after the tabs rather than at the panel edge. */
+.page::after {
+  content: '';
+  display: block;
+  height: 1.25rem;
+  margin: 2.75rem auto 0;
+  max-width: 22rem;
+  background:
+    radial-gradient(circle, var(--color-accent) 0 4px, transparent 4.5px) center / 1.25rem 1.25rem no-repeat,
+    linear-gradient(90deg, transparent, var(--color-primary-line) 30%, var(--color-primary-line) 70%, transparent) center / 100% 2px no-repeat;
 }
 
 .panel > p {
