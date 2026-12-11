@@ -5,29 +5,34 @@
   background: linear-gradient(118deg, #1d1f5e 0%, #3538a8 55%, #5a43c4 100%);
   color: #ffffff;
   border-radius: var(--radius-lg);
-  padding: 2rem 1.5rem 14rem;
-  margin-bottom: 1.25rem;
+  padding: 1.25rem 1.25rem 1.35rem;
+  margin-bottom: 1rem;
 }
 
-/* Decorative artwork: below the text on narrow screens, beside it on wide ones. */
+/*
+ * Decorative artwork. Phones: a small, cropped corner piece beside the heading so the hero stays short
+ * and the flash sale and categories come into view sooner. Wider screens: beside the text.
+ */
 .hero::after {
   content: '';
   position: absolute;
   z-index: -1;
-  right: 0;
-  bottom: 0;
-  left: 0;
-  height: 13.5rem;
-  background: url('/art/hero.svg') center bottom / contain no-repeat;
+  top: 0.25rem;
+  right: -1.25rem;
+  width: min(46%, 13rem);
+  aspect-ratio: 4 / 3;
+  background: url('/art/hero.svg') right top / contain no-repeat;
+  opacity: 0.95;
   pointer-events: none;
 }
 
 .hero h1 {
   color: #ffffff;
-  font-size: var(--text-3xl);
+  font-size: 1.65rem;
   letter-spacing: -0.03em;
-  line-height: 1.08;
-  margin-bottom: 1rem;
+  line-height: 1.1;
+  max-width: 58%;
+  margin-bottom: 0.5rem;
 }
 
 .hero :focus-visible {
@@ -59,10 +64,11 @@
 }
 
 .banner {
-  font-size: var(--text-lg);
+  font-size: var(--text-md);
+  line-height: 1.45;
   color: #e4e6ff;
-  max-width: 32rem;
-  margin: 0 0 1.5rem;
+  max-width: 58%;
+  margin: 0 0 1rem;
 }
 
 .flash {
@@ -210,6 +216,17 @@
   box-shadow: var(--shadow-md);
 }
 
+@media (max-width: 47.99rem) {
+  .flash {
+    padding: 0.9rem 1.1rem;
+    margin-bottom: 1.75rem;
+  }
+
+  .section > h2 {
+    margin-bottom: 1rem;
+  }
+}
+
 @media (min-width: 40rem) {
   .categoryList {
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -221,21 +238,32 @@
   .hero {
     padding: 3.5rem 3rem;
     min-height: 24rem;
+    margin-bottom: 1.25rem;
   }
 
   .hero::after {
     top: 0;
+    right: 0;
+    bottom: 0;
     left: 46%;
-    height: auto;
+    width: auto;
+    aspect-ratio: auto;
     background-position: right center;
+    opacity: 1;
   }
 
   .hero h1 {
+    font-size: var(--text-3xl);
+    line-height: 1.08;
     max-width: 24rem;
+    margin-bottom: 1rem;
   }
 
   .banner {
+    font-size: var(--text-lg);
+    line-height: inherit;
     max-width: 24rem;
+    margin-bottom: 1.5rem;
   }
 }
 

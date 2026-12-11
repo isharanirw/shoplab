@@ -100,3 +100,8 @@ One line per notable technical decision.
 - Phase 9: the design system is CSS custom properties in `global.css` plus the existing CSS Modules (no UI kit), with system fonts and a light theme only; `global.css` is now imported first so a component's module can override the base button and input styles.
 - Phase 9: decoration is CSS backgrounds, masks, empty pseudo-elements and hand-written SVG files in `client/public/art/`, never generated text or `text-transform`, so test ids, roles, accessible names and visible text are the same as before the restyle.
 - Phase 9: the header stays non-sticky so it can never cover an element that a test is about to click.
+- Phase 10 (UI refinements, approved by the owner): every primary action, including Add to cart, check out and place order, uses the one indigo primary colour; `btn-cta` now only makes a button larger. Orange stays for prices, sale tags and the flash sale.
+- Phase 10: disabled buttons use a flat grey fill with grey text that still meets 4.5:1, instead of 50% opacity; which buttons are disabled, and when, is unchanged.
+- Phase 10: the product page's information column is `position: sticky` only from 64rem wide and 45rem tall, so the gallery (at most about 44rem tall) always fits in the viewport and the column can never be pinned with Add to cart out of reach.
+- Phase 10: the active category in the category bar comes from the existing `category` query parameter (a class only; no new attributes), so `aria-current` stays exactly where React Router puts it.
+- Phase 10: the favicon is a self-hosted SVG with 32px and 180px PNG fallbacks in `client/public`, drawn from the logo mark.

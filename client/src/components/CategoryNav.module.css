@@ -30,9 +30,17 @@
   color: var(--color-primary);
 }
 
-.link[aria-current='page'] {
+/* The current page or filtered category: primary text with an orange underline. */
+.link[aria-current='page'],
+.linkActive {
   color: var(--color-primary);
   border-bottom-color: var(--color-accent);
+}
+
+/* On a category listing the category is the current one, not "All products". */
+.listFiltered .link[aria-current='page']:not(:hover) {
+  color: var(--color-text);
+  border-bottom-color: transparent;
 }
 
 .row {
@@ -82,17 +90,31 @@
   .item + .item {
     border-top: 1px solid var(--color-border);
   }
+
+  /* In the drawer the current entry is marked with a bar on its left instead of an underline. */
+  .link[aria-current='page'],
+  .linkActive {
+    border-bottom-color: transparent;
+    padding-left: 0.65rem;
+    box-shadow: inset 3px 0 0 var(--color-accent);
+  }
+
+  .listFiltered .link[aria-current='page']:not(:hover) {
+    padding-left: 0.25rem;
+    box-shadow: none;
+  }
 }
 
 @media (min-width: 48rem) {
   .list {
     flex-direction: row;
     flex-wrap: wrap;
-    gap: 0 1.75rem;
+    justify-content: center;
+    gap: 0 clamp(1.5rem, 3.6vw, 3.25rem);
   }
 
   .link {
-    padding: 0.7rem 0.1rem 0.6rem;
+    padding: 0.75rem 0.15rem 0.6rem;
   }
 
   .itemOpen > .row > .link {
@@ -125,6 +147,12 @@
     border-radius: 0 0 var(--radius-lg) var(--radius-lg);
     box-shadow: var(--shadow-lg);
     animation: panel-in 0.12s ease-out;
+  }
+
+  /* The last panels open towards the left so they stay on screen. */
+  .item:nth-last-child(-n + 2) .panel {
+    left: auto;
+    right: -0.75rem;
   }
 }
 

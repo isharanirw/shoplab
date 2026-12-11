@@ -106,7 +106,7 @@ function ProductView({ product: initialProduct }: { product: ProductDetail }) {
   }
 
   return (
-    <article>
+    <article className={styles.page}>
       <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
         <Link to="/products">Products</Link> / <Link to={categoryHref(product.category)}>{product.category}</Link>
       </nav>
@@ -151,6 +151,11 @@ function ProductView({ product: initialProduct }: { product: ProductDetail }) {
             )}
           </p>
           <PurchasePanel product={product} idPrefix="pd" />
+          <ul className={styles.trust}>
+            <li className={styles.trustSecure}>Secure checkout</li>
+            <li className={styles.trustReturns}>30-day returns</li>
+            <li className={styles.trustShips}>Ships in 2–3 days</li>
+          </ul>
         </div>
       </div>
 

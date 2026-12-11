@@ -34,7 +34,7 @@
   margin-top: 1.5rem;
 }
 
-.actions .danger {
+.actions .danger:not(:disabled):not([aria-disabled='true']) {
   background: var(--color-danger);
   border-color: var(--color-danger);
   color: #ffffff;
