@@ -8,7 +8,7 @@ Live site: https://shoplab-ffm2.onrender.com
 
 ## Status
 
-All build phases are complete. The shop has a catalogue (listing, search with autocomplete, filters, detail page, quick view), cart and four-step checkout with a payment iframe, orders with cancel, reviews with image upload, a drag and drop wishlist, a contact form, an admin panel (products, orders, users), a documented REST API and a testability layer (switchable flags, chaos mode, resettable data, self-hosted promo and analytics scripts). Phase 7 was polish: responsive and accessibility passes, cross-browser checks in Chromium, Firefox and WebKit, performance checks and documentation.
+All build phases are complete. The shop has a catalogue (listing, search with autocomplete, filters, detail page, quick view), cart and four-step checkout with a payment iframe, orders with cancel, reviews with image upload, a drag and drop wishlist, a contact form, an admin panel (products, orders, users), a documented REST API and a testability layer (switchable flags, chaos mode, resettable data, self-hosted promo and analytics scripts). Phase 7 was polish: responsive and accessibility passes, cross-browser checks in Chromium, Firefox and WebKit, performance checks and documentation. Phase 9 restyled the whole site to look like a commercial store (a small design system in CSS custom properties, original self-hosted artwork, no UI kit and no external requests) without changing what it does.
 
 API documentation: Swagger UI at [/api/docs](https://shoplab-ffm2.onrender.com/api/docs) (locally http://localhost:3000/api/docs) and the OpenAPI file in [docs/openapi.yaml](docs/openapi.yaml).
 
