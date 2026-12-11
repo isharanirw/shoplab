@@ -1,19 +1,85 @@
+/*
+ * ShopLab design system: tokens, base elements, buttons and form controls.
+ * Light theme only, system fonts only, no external requests.
+ * Rule for anything decorative: CSS backgrounds, masks and empty pseudo-elements. Never add text with
+ * `content` and never change letter case with `text-transform`.
+ */
 :root {
-  --color-bg: #f7f8fa;
+  /* Colour: neutrals, the brand indigo and an orange accent for sales and calls to action. */
+  --color-bg: #f5f6fa;
   --color-surface: #ffffff;
-  --color-text: #1f2937;
-  --color-muted: #4b5563;
-  --color-border: #d1d5db;
-  --color-primary: #1d4ed8;
-  --color-primary-hover: #1e40af;
+  --color-surface-alt: #f0f2f8;
+  --color-text: #1b1e2e;
+  --color-muted: #50566b;
+  --color-border: #e1e3ee;
+  --color-border-strong: #6f7589;
+  --color-ink: #171a35;
+  --color-primary: #3538a8;
+  --color-primary-hover: #282a85;
+  --color-primary-soft: #eef0fd;
+  --color-primary-line: #c3c7f2;
   --color-primary-text: #ffffff;
+  --color-accent: #c2410c;
+  --color-accent-hover: #9a3412;
+  --color-accent-soft: #fff1e8;
   --color-focus: #b45309;
   --color-danger: #b91c1c;
   --color-danger-bg: #fef2f2;
-  --color-notice-bg: #111827;
-  --color-notice-text: #f9fafb;
-  --radius: 8px;
+  --color-success: #166534;
+  --color-success-bg: #edfbf2;
+  --color-success-line: #a7e3bb;
+  --color-notice-bg: #171a35;
+  --color-notice-text: #eef0fd;
+
+  /* Type scale. */
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-md: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.375rem;
+  --text-2xl: 1.75rem;
+  --text-3xl: clamp(2rem, 1.3rem + 2.6vw, 3.1rem);
+
+  /* Spacing scale. */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3.5rem;
+
+  /* Shape. */
+  --radius-sm: 6px;
+  --radius: 10px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-sm: 0 1px 2px rgba(23, 26, 53, 0.06), 0 1px 3px rgba(23, 26, 53, 0.05);
+  --shadow-md: 0 6px 18px rgba(23, 26, 53, 0.1);
+  --shadow-lg: 0 18px 48px rgba(23, 26, 53, 0.24);
+
+  --container: 80rem;
+  /* Side padding that keeps full-width bands lined up with the page container. */
+  --gutter: max(1rem, calc((100% - var(--container)) / 2 + 1rem));
+
+  /* Decorative icons, used as masks so they take the text colour. */
+  --icon-cart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 4h2.5l2.3 11h10.4L21 7.5H6.2'/%3E%3Ccircle cx='9.5' cy='19.5' r='1.4'/%3E%3Ccircle cx='17' cy='19.5' r='1.4'/%3E%3C/svg%3E");
+  --icon-user: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4.5 20.5c1-4 4-5.5 7.5-5.5s6.5 1.5 7.5 5.5'/%3E%3C/svg%3E");
+  --icon-heart: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 20s-7-4.3-8.8-8.6C2 8.2 3.8 5 7 5c2 0 3.6 1.1 5 3 1.4-1.9 3-3 5-3 3.2 0 5 3.2 3.8 6.4C19 15.7 12 20 12 20z'/%3E%3C/svg%3E");
+  --icon-gear: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 7h9M18 7h2M4 17h2M11 17h9'/%3E%3Ccircle cx='15.5' cy='7' r='2.4'/%3E%3Ccircle cx='8.5' cy='17' r='2.4'/%3E%3C/svg%3E");
+  --icon-login: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h5v16h-5M4 12h11M11 8l4 4-4 4'/%3E%3C/svg%3E");
+  --icon-logout: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4H5v16h5M9 12h11M16 8l4 4-4 4'/%3E%3C/svg%3E");
+  --icon-register: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='8' r='4'/%3E%3Cpath d='M3 20.5c1-4 3.5-5.5 7-5.5 1.5 0 2.8.3 3.8.9M18 14v6M15 17h6'/%3E%3C/svg%3E");
+  --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2350566b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E");
+  --icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 21s6.5-6 6.5-11.5a6.5 6.5 0 0 0-13 0C5.5 15 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.2'/%3E%3C/svg%3E");
+  --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+  --icon-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");
+  --icon-bolt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M13.5 2L4 14h6l-1.5 8L19 9.5h-6.5z'/%3E%3C/svg%3E");
+  --icon-lock: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E");
+  --icon-box: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round'%3E%3Cpath d='M12 3l8 4.5v9L12 21l-8-4.5v-9zM4 7.5l8 4.5 8-4.5M12 12v9'/%3E%3C/svg%3E");
+  --icon-filter: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 5h16l-6 7.5V19l-4-2v-4.5z'/%3E%3C/svg%3E");
 }
 
 *,
@@ -31,23 +97,32 @@ body {
   background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font);
-  font-size: 16px;
-  line-height: 1.5;
+  font-size: var(--text-md);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
 }
 
 h1,
 h2,
 h3 {
-  line-height: 1.25;
-  margin: 0 0 0.75rem;
+  line-height: 1.2;
+  margin: 0 0 var(--space-3);
+  color: var(--color-ink);
+  letter-spacing: -0.015em;
 }
 
 h1 {
-  font-size: 1.75rem;
+  font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.25rem);
+  font-weight: 800;
+}
+
+h2 {
+  font-size: var(--text-xl);
 }
 
 a {
   color: var(--color-primary);
+  text-underline-offset: 0.18em;
 }
 
 a:hover {
@@ -63,6 +138,11 @@ img {
   max-width: 100%;
 }
 
+::selection {
+  background: var(--color-primary-line);
+  color: var(--color-ink);
+}
+
 /* Utilities shared by many components. */
 .visually-hidden {
   position: absolute;
@@ -76,56 +156,134 @@ img {
   border: 0;
 }
 
+/* Buttons */
 .btn {
   font: inherit;
-  font-weight: 600;
+  font-weight: 650;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.4rem;
-  padding: 0.5rem 1rem;
+  min-height: 2.75rem;
+  padding: 0.55rem 1.2rem;
   border-radius: var(--radius);
-  border: 1px solid var(--color-primary);
+  border: 1.5px solid var(--color-primary-line);
   background: var(--color-surface);
   color: var(--color-primary);
   cursor: pointer;
+  text-align: center;
   text-decoration: none;
   line-height: 1.3;
+  transition:
+    background-color 0.12s ease,
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
 }
 
 .btn:hover:not(:disabled):not([aria-disabled='true']) {
-  background: #eff6ff;
+  background: var(--color-primary-soft);
+  border-color: var(--color-primary);
   color: var(--color-primary-hover);
 }
 
 .btn:disabled,
 .btn[aria-disabled='true'] {
-  opacity: 0.55;
+  opacity: 0.5;
   cursor: not-allowed;
 }
 
 .btn-primary {
   background: var(--color-primary);
+  border-color: var(--color-primary);
   color: var(--color-primary-text);
 }
 
 .btn-primary:hover:not(:disabled):not([aria-disabled='true']) {
   background: var(--color-primary-hover);
+  border-color: var(--color-primary-hover);
   color: var(--color-primary-text);
+  box-shadow: var(--shadow-md);
 }
 
 .btn-small {
-  padding: 0.3rem 0.7rem;
-  font-size: 0.9rem;
+  min-height: 2.25rem;
+  padding: 0.35rem 0.8rem;
+  font-size: var(--text-sm);
 }
 
+/* The main call to action of a page (add to cart, check out, place order). */
+.btn.btn-cta {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+  min-height: 3.1rem;
+  font-size: 1.05rem;
+}
+
+.btn.btn-cta:hover:not(:disabled):not([aria-disabled='true']) {
+  background: var(--color-accent-hover);
+  border-color: var(--color-accent-hover);
+  color: #ffffff;
+}
+
+/* Form controls */
 .control {
   font: inherit;
-  padding: 0.45rem 0.6rem;
-  border: 1px solid #6b7280;
+  min-height: 2.75rem;
+  padding: 0.45rem 0.75rem;
+  border: 1px solid var(--color-border-strong);
+  border-radius: var(--radius);
+  background-color: var(--color-surface);
+  color: var(--color-text);
+}
+
+input,
+textarea,
+select {
+  accent-color: var(--color-primary);
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: #646a7e;
+}
+
+/* Selects stay native; only the closed box is restyled. */
+select {
+  appearance: none;
+  -webkit-appearance: none;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2350566b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 0.65rem center;
+  background-size: 1rem;
+  cursor: pointer;
+}
+
+select.control {
+  padding-right: 2.2rem;
+}
+
+select:disabled {
+  cursor: not-allowed;
+  opacity: 0.7;
+}
+
+input[type='file'] {
+  font: inherit;
+  font-size: var(--text-sm);
+  max-width: 100%;
+}
+
+input[type='file']::file-selector-button {
+  font: inherit;
+  font-weight: 650;
+  margin-right: 0.75rem;
+  padding: 0.45rem 0.9rem;
+  border: 1.5px solid var(--color-primary-line);
   border-radius: var(--radius);
   background: var(--color-surface);
-  color: var(--color-text);
+  color: var(--color-primary);
+  cursor: pointer;
 }
 
 /* Plain text links get a taller hit area on narrow and touch screens (WCAG 2.5.8 target size). */
@@ -152,5 +310,13 @@ img {
     width: 1.5rem;
     height: 1.5rem;
     flex: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition: none !important;
   }
 }

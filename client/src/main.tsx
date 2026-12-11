@@ -1,3 +1,5 @@
+// Imported first so that a component's CSS module can override the base styles.
+import './global.css';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter } from 'react-router-dom';
@@ -8,7 +10,6 @@ import { ToastProvider } from './components/Toasts';
 import { defineStarElement } from './components/starElement';
 import { loadClientFlags } from './testability/flags';
 import { WishlistProvider } from './wishlist/WishlistContext';
-import './global.css';
 
 const root = document.getElementById('root');
 if (!root) throw new Error('Root element not found');

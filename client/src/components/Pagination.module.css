@@ -1,5 +1,5 @@
 .nav {
-  margin: 1.5rem 0 0;
+  margin: 2rem 0 0;
 }
 
 .list {
@@ -10,6 +10,13 @@
   flex-wrap: wrap;
   gap: 0.4rem;
   align-items: center;
+  justify-content: center;
+}
+
+.list button {
+  min-width: 2.5rem;
+  min-height: 2.5rem;
+  border-radius: var(--radius-pill);
 }
 
 .current {
@@ -19,4 +26,15 @@
 .ellipsis {
   padding: 0 0.25rem;
   color: var(--color-muted);
+}
+
+@media (max-width: 30rem) {
+  .list {
+    gap: 0.25rem;
+  }
+
+  .list button {
+    min-width: 2.25rem;
+    padding-inline: 0.45rem;
+  }
 }
