@@ -1,0 +1,19 @@
+/* Not found, server error and similar pages: a centred card under a decorative illustration. */
+.page {
+  max-width: 36rem;
+  margin: 1.5rem auto;
+  padding: 2rem 1.5rem 1.5rem;
+  text-align: center;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+}
+
+.page::before {
+  content: '';
+  display: block;
+  height: 10rem;
+  margin-bottom: 1.25rem;
+  background: url('/art/lost.svg') center / contain no-repeat;
+}
