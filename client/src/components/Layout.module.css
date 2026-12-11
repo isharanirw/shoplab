@@ -346,7 +346,7 @@
 
 .footerNav {
   grid-area: links;
-  color: #7d83ad;
+  color: #9197c4;
 }
 
 .footerNav a {
@@ -439,7 +439,7 @@
  */
 @media (max-width: 47.99rem) {
   .headerInner {
-    padding: 0.5rem 0.75rem 0.75rem;
+    padding: 0.5rem 1rem 0.75rem;
     gap: 0.5rem 0.25rem;
   }
 
@@ -503,7 +503,8 @@
 /* The narrowest phones: a smaller logo so the first row still fits. */
 @media (max-width: 24.3rem) {
   .headerInner {
-    padding-inline: 0.5rem;
+    /* 1rem at 375px, down to 0.5rem at 360px and below. */
+    padding-inline: clamp(0.5rem, 100vw - 22.5rem, 1rem);
     column-gap: 0.15rem;
   }
 
