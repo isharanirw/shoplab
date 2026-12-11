@@ -1,6 +1,7 @@
 import { useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { closeIfOpen } from '../lib/navigation';
+import { parseFilters } from '../lib/productQuery';
 import { useCategories } from './CategoriesContext';
 import styles from './CategoryNav.module.css';
 
@@ -22,6 +23,9 @@ interface CategoryNavProps {
  */
 export function CategoryNav({ onNavigate }: CategoryNavProps) {
   const categories = useCategories();
+  const location = useLocation();
+  /** Categories the listing is filtered by, shown with the active underline (styling only). */
+  const activeCategories = location.pathname === '/products' ? parseFilters(new URLSearchParams(location.search)).categories : [];
   /** Category whose panel is open from hover or keyboard focus (desktop). */
   const [openName, setOpenName] = useState<string | null>(null);
   /** Category expanded with its + button (the mobile drawer). */
@@ -46,7 +50,7 @@ export function CategoryNav({ onNavigate }: CategoryNavProps) {
   }
 
   return (
-    <ul className={styles.list}>
+    <ul className={activeCategories.length > 0 ? `${styles.list} ${styles.listFiltered}` : styles.list}>
       <li className={styles.item}>
         <NavLink to="/products" end className={styles.link} onClick={onNavigate}>
           All products
@@ -77,7 +81,7 @@ export function CategoryNav({ onNavigate }: CategoryNavProps) {
             <div className={styles.row}>
               <Link
                 to={categoryHref(category.name)}
-                className={styles.link}
+                className={activeCategories.includes(category.name) ? `${styles.link} ${styles.linkActive}` : styles.link}
                 onFocus={() => setOpenName(category.name)}
                 onClick={follow}
               >

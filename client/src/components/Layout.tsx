@@ -132,6 +132,7 @@ export function Layout() {
           </ErrorBoundary>
         </main>
         <footer className={styles.footer}>
+          <p className={styles.tagline}>ShopLab: everyday products, illustrated.</p>
           <nav aria-label="Footer" className={styles.footerNav}>
             <Link to="/about">About</Link>
             {' · '}
@@ -141,7 +142,7 @@ export function Layout() {
               Contact us
             </Link>
           </nav>
-          <p data-testid="demo-notice">Demo site. No real payments or personal data.</p>
+          <p className={styles.notice} data-testid="demo-notice">Demo site. No real payments or personal data.</p>
           <button type="button" className={styles.backToTop} onClick={() => window.scrollTo({ top: 0 })}>
             <svg viewBox="0 0 24 24" width="18" height="18" focusable="false">
               <path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" />
