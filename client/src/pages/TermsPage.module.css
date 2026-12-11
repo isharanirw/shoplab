@@ -1,15 +1,28 @@
 .page {
-  max-width: 44rem;
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 2.25rem;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-sm);
 }
 
 .page h2 {
-  font-size: 1.15rem;
-  margin-top: 1.5rem;
+  font-size: var(--text-lg);
+  margin-top: 1.75rem;
 }
 
 .notice {
-  padding: 0.75rem 1rem;
-  background: #fffbeb;
-  border: 1px solid #f59e0b;
+  padding: 0.85rem 1.1rem;
+  background: #fffaeb;
+  border: 1px solid #f2c14e;
+  border-left-width: 5px;
   border-radius: var(--radius);
+}
+
+@media (max-width: 30rem) {
+  .page {
+    padding: 1.25rem 1.1rem;
+  }
 }
