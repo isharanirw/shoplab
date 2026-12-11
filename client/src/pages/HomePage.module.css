@@ -1,73 +1,256 @@
 .hero {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius);
-  padding: 2rem 1.5rem;
-  margin-bottom: 1.5rem;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: linear-gradient(118deg, #1d1f5e 0%, #3538a8 55%, #5a43c4 100%);
+  color: #ffffff;
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.5rem 14rem;
+  margin-bottom: 1.25rem;
+}
+
+/* Decorative artwork: below the text on narrow screens, beside it on wide ones. */
+.hero::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  height: 13.5rem;
+  background: url('/art/hero.svg') center bottom / contain no-repeat;
+  pointer-events: none;
+}
+
+.hero h1 {
+  color: #ffffff;
+  font-size: var(--text-3xl);
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  margin-bottom: 1rem;
+}
+
+.hero :focus-visible {
+  outline-color: #fbbf24;
+}
+
+.hero [data-testid='loading-spinner'] {
+  color: #e4e6ff;
+}
+
+.hero > a {
+  background: #ffffff;
+  border-color: #ffffff;
+  color: var(--color-primary);
+  min-height: 3.1rem;
+  padding-inline: 1.75rem;
+  border-radius: var(--radius-pill);
+  font-size: 1.05rem;
+}
+
+.hero > a:hover:not(:disabled) {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent-soft);
+  color: var(--color-accent-hover);
+}
+
+.bannerClick {
+  cursor: pointer;
 }
 
 .banner {
-  font-size: 1.25rem;
-  max-width: 42rem;
-  margin: 0 0 1.25rem;
+  font-size: var(--text-lg);
+  color: #e4e6ff;
+  max-width: 32rem;
+  margin: 0 0 1.5rem;
 }
 
 .flash {
-  background: #1e3a8a;
+  background:
+    url('/art/flash.svg') center / cover no-repeat,
+    linear-gradient(100deg, #8f2f0b, #c2410c 70%, #b4380a);
   color: #ffffff;
-  border-radius: var(--radius);
-  padding: 1rem 1.5rem;
-  margin-bottom: 1.5rem;
+  border-radius: var(--radius-lg);
+  padding: 1.1rem 1.5rem;
+  margin-bottom: 2.5rem;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem 1.5rem;
+  gap: 0.75rem 1.5rem;
 }
 
 .flash h2 {
   margin: 0;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.flash h2::before {
+  content: '';
+  flex: none;
+  width: 1.75rem;
+  height: 1.75rem;
+  background: #ffe3a3;
+  mask: var(--icon-bolt) center / contain no-repeat;
 }
 
 .countdown {
   margin: 0;
-  font-size: 1.25rem;
-  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: var(--text-lg);
+  font-weight: 650;
 }
 
 .countdown time {
+  display: inline-block;
+  min-width: 8.5rem;
+  padding: 0.3rem 0.8rem;
+  border-radius: var(--radius);
+  background: var(--color-ink);
+  font-size: var(--text-xl);
+  font-weight: 800;
   font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+  text-align: center;
 }
 
 .section {
-  margin-bottom: 2rem;
+  margin-bottom: 2.75rem;
+}
+
+.section > h2 {
+  font-size: var(--text-2xl);
+  margin-bottom: 1.25rem;
+}
+
+.section > h2::after {
+  content: '';
+  display: block;
+  width: 3rem;
+  height: 4px;
+  margin-top: 0.4rem;
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
 }
 
 .categoryList {
   list-style: none;
   margin: 0;
   padding: 0;
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.75rem;
 }
 
-.categoryLink {
-  display: inline-block;
-  padding: 0.6rem 1.2rem;
+.categoryList li {
+  display: flex;
+}
+
+/* A tile: a decorative category illustration above the link text. */
+/* Two classes, so the narrow-screen link rule in global.css does not override the tile. */
+.categoryList .categoryLink {
+  margin: 0;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.6rem 0.8rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: 999px;
-  color: var(--color-text);
+  border-radius: var(--radius-lg);
+  color: var(--color-ink);
   text-decoration: none;
-  font-weight: 600;
+  font-weight: 700;
+  transition:
+    border-color 0.12s ease,
+    box-shadow 0.12s ease;
 }
 
-.categoryLink:hover {
+.categoryList .categoryLink::before {
+  content: '';
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: var(--radius);
+  background: var(--color-surface-alt) var(--tile) center / cover no-repeat;
+}
+
+.categoryList li[data-category='Electronics'] {
+  --tile: url('/images/products/1/1.svg');
+}
+
+.categoryList li[data-category='Clothing'] {
+  --tile: url('/images/products/13/1.svg');
+}
+
+.categoryList li[data-category='Home'] {
+  --tile: url('/images/products/27/1.svg');
+}
+
+.categoryList li[data-category='Sports'] {
+  --tile: url('/images/products/33/1.svg');
+}
+
+.categoryList li[data-category='Books'] {
+  --tile: url('/images/products/41/1.svg');
+}
+
+.categoryList li[data-category='Toys'] {
+  --tile: url('/images/products/54/1.svg');
+}
+
+.categoryList .categoryLink:hover {
   border-color: var(--color-primary);
   color: var(--color-primary);
+  box-shadow: var(--shadow-md);
 }
 
-.bannerClick {
-  cursor: pointer;
+@media (min-width: 40rem) {
+  .categoryList {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .hero {
+    padding: 3.5rem 3rem;
+    min-height: 24rem;
+  }
+
+  .hero::after {
+    top: 0;
+    left: 46%;
+    height: auto;
+    background-position: right center;
+  }
+
+  .hero h1 {
+    max-width: 24rem;
+  }
+
+  .banner {
+    max-width: 24rem;
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    padding: 4rem 3.5rem;
+    min-height: 27rem;
+  }
+
+  .hero h1,
+  .banner {
+    max-width: 32rem;
+  }
+
+  .categoryList {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+  }
 }
