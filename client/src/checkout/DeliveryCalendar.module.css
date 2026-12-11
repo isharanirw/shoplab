@@ -1,9 +1,10 @@
 .calendar {
-  max-width: 22rem;
-  padding: 0.75rem;
+  max-width: 23rem;
+  padding: 0.85rem;
   background: var(--color-surface);
   border: 1px solid var(--color-border);
-  border-radius: var(--radius);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
 }
 
 .header {
@@ -12,6 +13,14 @@
   justify-content: space-between;
   gap: 0.5rem;
   margin-bottom: 0.5rem;
+}
+
+.header button {
+  width: 2.5rem;
+  min-height: 2.5rem;
+  padding: 0;
+  border-radius: 50%;
+  font-size: 1.25rem;
 }
 
 .title {
@@ -28,9 +37,9 @@
 }
 
 .grid th {
-  font-size: 0.8rem;
-  font-weight: 600;
-  padding: 0.25rem 0;
+  font-size: var(--text-xs);
+  font-weight: 700;
+  padding: 0.35rem 0;
   color: var(--color-muted);
 }
 
@@ -47,23 +56,25 @@
   font: inherit;
   width: 100%;
   min-height: 2.5rem;
-  border: 1px solid transparent;
-  border-radius: 6px;
+  border: 1.5px solid var(--color-primary-line);
+  border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-text);
+  font-weight: 650;
   cursor: pointer;
 }
 
 .day:hover {
-  background: #eff6ff;
+  background: var(--color-primary-soft);
   border-color: var(--color-primary);
 }
 
 .disabled,
 .disabled:hover {
-  background: #f3f4f6;
+  background: var(--color-surface-alt);
   border-color: transparent;
-  color: #4b5563;
+  color: #555a6e;
+  font-weight: 400;
   text-decoration: line-through;
   cursor: not-allowed;
 }
@@ -73,12 +84,12 @@
   background: var(--color-primary);
   border-color: var(--color-primary);
   color: var(--color-primary-text);
-  font-weight: 700;
+  font-weight: 800;
   text-decoration: none;
 }
 
 .legend {
-  margin: 0.6rem 0 0;
-  font-size: 0.85rem;
+  margin: 0.65rem 0 0;
+  font-size: var(--text-sm);
   color: var(--color-muted);
 }

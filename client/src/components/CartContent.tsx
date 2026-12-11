@@ -122,7 +122,7 @@ export function CartContent(props: CartContentProps) {
             <p className={styles.guestNote} data-testid="guest-note">
               <Link to="/login?next=%2Fcart">Log in</Link> to apply a coupon and see shipping, tax and your total. Your cart will be kept.
             </p>
-            <Link to="/checkout" className="btn btn-primary" data-testid="checkout-button">
+            <Link to="/checkout" className="btn btn-primary btn-cta" data-testid="checkout-button">
               Log in to check out
             </Link>
           </>
@@ -191,11 +191,11 @@ export function CartContent(props: CartContentProps) {
               </p>
             )}
             {blocked ? (
-              <button type="button" className="btn btn-primary" disabled data-testid="checkout-button">
+              <button type="button" className="btn btn-primary btn-cta" disabled data-testid="checkout-button">
                 Proceed to checkout
               </button>
             ) : (
-              <Link to="/checkout" className="btn btn-primary" data-testid="checkout-button">
+              <Link to="/checkout" className="btn btn-primary btn-cta" data-testid="checkout-button">
                 Proceed to checkout
               </Link>
             )}
