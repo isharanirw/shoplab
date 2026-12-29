@@ -180,6 +180,27 @@
   font-size: var(--text-sm);
 }
 
+/* Phones: the closed filter button stands alone and the gaps are smaller, so products start higher. */
+@media (max-width: 47.99rem) {
+  .layout {
+    gap: 0.6rem;
+  }
+
+  .sidebar:not(:has(.filtersOpen)) {
+    padding: 0;
+    background: none;
+    border-color: transparent;
+    border-width: 0;
+    box-shadow: none;
+  }
+
+  .toolbar {
+    gap: 0.25rem 1rem;
+    margin-bottom: 0.75rem;
+    padding: 0.45rem 0.75rem;
+  }
+}
+
 .empty {
   background: var(--color-surface);
   border: 1px solid var(--color-border);

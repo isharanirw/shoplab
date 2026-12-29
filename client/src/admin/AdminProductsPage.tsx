@@ -228,7 +228,7 @@ export function AdminProductsPage() {
                           </Link>
                           <button
                             type="button"
-                            className="btn btn-small"
+                            className="btn btn-small btn-danger"
                             aria-label={`Delete ${p.name}`}
                             data-testid={`admin-delete-${p.id}`}
                             onClick={(e) => {

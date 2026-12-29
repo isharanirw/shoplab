@@ -31,6 +31,66 @@
   overflow: hidden;
 }
 
+/*
+ * One column (phones and small tablets): a 3:2 frame, so the name and price come up sooner. The square
+ * picture is shown whole, never cropped, on a backdrop in the same colour as the picture's own background
+ * (--view-1 to --view-3 follow the gallery position).
+ */
+@media (max-width: 47.99rem) {
+  .main {
+    background: var(--view-1, var(--color-surface-alt));
+  }
+
+  .main:has(img[data-image-index='2']) {
+    background: var(--view-2, var(--color-surface-alt));
+  }
+
+  .main:has(img[data-image-index='3']) {
+    background: var(--view-3, var(--color-surface-alt));
+  }
+
+  .main img {
+    aspect-ratio: 3 / 2;
+    object-fit: contain;
+  }
+}
+
+.backdropElectronics {
+  --view-1: #e8effc;
+  --view-2: #d2e0f8;
+  --view-3: #e8effc;
+}
+
+.backdropClothing {
+  --view-1: #fbeaf0;
+  --view-2: #f4d3e0;
+  --view-3: #fbeaf0;
+}
+
+.backdropHome {
+  --view-1: #f8f0e3;
+  --view-2: #eddfc3;
+  --view-3: #f8f0e3;
+}
+
+.backdropSports {
+  --view-1: #e5f5ea;
+  --view-2: #c8e8d2;
+  --view-3: #d9f0f8;
+}
+
+.backdropBooks {
+  --view-1: #eeebfc;
+  --view-2: #d9d3f6;
+  --view-3: #eeebfc;
+}
+
+.backdropToys {
+  --view-1: #fef2d8;
+  --view-2: #fbe0a6;
+  --view-3: #fef2d8;
+}
+
 .thumbs {
   list-style: none;
   margin: 0.75rem 0 0;

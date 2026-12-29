@@ -145,3 +145,23 @@
     font-size: var(--text-sm);
   }
 }
+
+/* Phones: tighter cells and smaller status labels leave the order number enough room for two lines. */
+@media (max-width: 30rem) {
+  .table th,
+  .table td {
+    /* Not under 0.35rem: the sort buttons reach that far outside their text. */
+    padding-inline: 0.35rem;
+  }
+
+  .table tbody th {
+    min-width: 6.3rem;
+    font-size: 0.8125rem;
+  }
+
+  .table td > span {
+    gap: 0.25rem;
+    padding-inline: 0.35rem;
+    font-size: var(--text-xs);
+  }
+}

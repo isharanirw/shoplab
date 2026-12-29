@@ -522,8 +522,9 @@
   .account .linkButton {
     min-width: 2.4rem;
     max-width: 3.6rem;
-    padding-inline: 0.15rem;
-    font-size: 0.6875rem;
+    padding-inline: 0.2rem;
+    /* 12px text in the same height as before. */
+    line-height: 1.1;
   }
 
   .account .navLink::before,

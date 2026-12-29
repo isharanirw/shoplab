@@ -78,7 +78,7 @@ export function HomePage() {
         )}
       </section>
 
-      <section className={styles.section} aria-labelledby="featured-heading">
+      <section className={`${styles.section} ${styles.featured}`} aria-labelledby="featured-heading">
         <h2 id="featured-heading">Featured products</h2>
         {featured.status === 'loading' && (
           <>

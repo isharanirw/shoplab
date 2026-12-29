@@ -105,3 +105,8 @@ One line per notable technical decision.
 - Phase 10: the product page's information column is `position: sticky` only from 64rem wide and 45rem tall, so the gallery (at most about 44rem tall) always fits in the viewport and the column can never be pinned with Add to cart out of reach.
 - Phase 10: the active category in the category bar comes from the existing `category` query parameter (a class only; no new attributes), so `aria-current` stays exactly where React Router puts it.
 - Phase 10: the favicon is a self-hosted SVG with 32px and 180px PNG fallbacks in `client/public`, drawn from the logo mark.
+- Phase 11 (small UI fixes, styling only): the home page's featured products use 4 columns from 64rem, so 8 products fill two rows; the listing and wishlist grids keep their own columns.
+- Phase 11: in the one-column product page (under 48rem) the main picture sits whole in a 3:2 frame. The space beside it takes the picture's own background colour through a class chosen by category, because the illustrations are square and cropping them would cut the product.
+- Phase 11: buttons that open a confirm dialog (Cancel order, Clear cart, admin Delete) use a red outline, `btn-danger`; solid red stays for the confirming button inside the dialog.
+- Phase 11: on phones the order history uses tighter cells and smaller status labels, so order numbers take two lines and the table fits from 360px wide; the columns shown are unchanged.
+- Phase 11: header labels are 12px on the narrowest phones too; a tighter line height keeps the header as tall as before.
