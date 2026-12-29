@@ -12,10 +12,14 @@
   text-decoration: underline;
 }
 
+/* A panel in a deep shade of the category colour (--tone comes from CategoryTone.module.css). */
 .top {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: 1.5rem;
+  padding: 1rem;
+  margin-inline: -1rem;
+  background: color-mix(in oklab, var(--tone) 20%, var(--color-surface));
 }
 
 .gallery {
@@ -24,71 +28,29 @@
 
 .main {
   max-width: 38rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--tone);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-sm);
   overflow: hidden;
 }
 
 /*
  * One column (phones and small tablets): a 3:2 frame, so the name and price come up sooner. The square
  * picture is shown whole, never cropped, on a backdrop in the same colour as the picture's own background
- * (--view-1 to --view-3 follow the gallery position).
+ * (the category colour variables follow the gallery position).
  */
 @media (max-width: 47.99rem) {
-  .main {
-    background: var(--view-1, var(--color-surface-alt));
-  }
-
   .main:has(img[data-image-index='2']) {
-    background: var(--view-2, var(--color-surface-alt));
+    background: var(--tone-2);
   }
 
   .main:has(img[data-image-index='3']) {
-    background: var(--view-3, var(--color-surface-alt));
+    background: var(--tone-3, var(--tone));
   }
 
   .main img {
     aspect-ratio: 3 / 2;
     object-fit: contain;
   }
-}
-
-.backdropElectronics {
-  --view-1: #e8effc;
-  --view-2: #d2e0f8;
-  --view-3: #e8effc;
-}
-
-.backdropClothing {
-  --view-1: #fbeaf0;
-  --view-2: #f4d3e0;
-  --view-3: #fbeaf0;
-}
-
-.backdropHome {
-  --view-1: #f8f0e3;
-  --view-2: #eddfc3;
-  --view-3: #f8f0e3;
-}
-
-.backdropSports {
-  --view-1: #e5f5ea;
-  --view-2: #c8e8d2;
-  --view-3: #d9f0f8;
-}
-
-.backdropBooks {
-  --view-1: #eeebfc;
-  --view-2: #d9d3f6;
-  --view-3: #eeebfc;
-}
-
-.backdropToys {
-  --view-1: #fef2d8;
-  --view-2: #fbe0a6;
-  --view-3: #fef2d8;
 }
 
 .thumbs {
@@ -108,21 +70,20 @@
   display: block;
   width: 100%;
   padding: 0;
-  border: 2px solid var(--color-border);
+  border: 3px solid transparent;
   border-radius: var(--radius);
   overflow: hidden;
-  background: var(--color-surface);
+  background: var(--tone);
   cursor: pointer;
 }
 
 .thumb:hover {
-  border-color: var(--color-primary-line);
+  border-color: var(--color-border-strong);
 }
 
 .thumbActive,
 .thumbActive:hover {
-  border-color: var(--color-primary);
-  box-shadow: 0 0 0 2px var(--color-primary-line);
+  border-color: #ffffff;
 }
 
 .info {
@@ -131,9 +92,9 @@
 
 .title {
   overflow-wrap: anywhere;
-  font-size: clamp(1.75rem, 1.2rem + 1.8vw, 2.5rem);
-  letter-spacing: -0.025em;
-  margin-bottom: 0.4rem;
+  font-size: clamp(2.1rem, 1.2rem + 3vw, 3.4rem);
+  line-height: 1.02;
+  margin-bottom: 0.6rem;
 }
 
 .meta {
@@ -142,8 +103,8 @@
 }
 
 .price {
-  font-size: 2rem;
-  line-height: 1.2;
+  font-size: 2.35rem;
+  line-height: 1.1;
   margin: 0 0 0.5rem;
 }
 
@@ -153,10 +114,8 @@
 
 /* The buy box: the purchase panel is the only div in the information column. */
 .info > div {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  background: var(--color-bg);
   border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
   padding: 1.35rem;
 }
 
@@ -189,15 +148,15 @@
 }
 
 .trustSecure {
-  --trust-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233538a8' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E");
+  --trust-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc2ae' stroke-width='2' stroke-linejoin='round'%3E%3Crect x='5' y='10.5' width='14' height='10' rx='2'/%3E%3Cpath d='M8 10.5V8a4 4 0 0 1 8 0v2.5'/%3E%3C/svg%3E");
 }
 
 .trustReturns {
-  --trust-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233538a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 2.3-5.6M4 4v4.5h4.5'/%3E%3C/svg%3E");
+  --trust-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc2ae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 12a8 8 0 1 0 2.3-5.6M4 4v4.5h4.5'/%3E%3C/svg%3E");
 }
 
 .trustShips {
-  --trust-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233538a8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7'/%3E%3Ccircle cx='7' cy='17.5' r='1.8'/%3E%3Ccircle cx='17' cy='17.5' r='1.8'/%3E%3C/svg%3E");
+  --trust-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc2ae' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 6.5h11v9H3zM14 9.5h4l3 3v3h-7'/%3E%3Ccircle cx='7' cy='17.5' r='1.8'/%3E%3Ccircle cx='17' cy='17.5' r='1.8'/%3E%3C/svg%3E");
 }
 
 @media (min-width: 48rem) {
@@ -205,6 +164,9 @@
     grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
     gap: 2.5rem;
     align-items: start;
+    margin-inline: 0;
+    padding: 2rem;
+    border-radius: var(--radius-xl);
   }
 }
 
@@ -345,7 +307,7 @@
   content: '';
   height: 0.5rem;
   border-radius: var(--radius-pill);
-  background: linear-gradient(#e0912b, #e0912b) left / var(--share, 0%) 100% no-repeat var(--color-surface-alt);
+  background: linear-gradient(var(--color-star), var(--color-star)) left / var(--share, 0%) 100% no-repeat var(--color-surface-alt);
 }
 
 .sortRow {
@@ -383,7 +345,7 @@
   height: 2.6rem;
   border-radius: 50%;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%233538a8' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8.5' r='3.6'/%3E%3Cpath d='M5 20c1-4 4-5.4 7-5.4s6 1.4 7 5.4'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffc2ae' stroke-width='1.8' stroke-linecap='round'%3E%3Ccircle cx='12' cy='8.5' r='3.6'/%3E%3Cpath d='M5 20c1-4 4-5.4 7-5.4s6 1.4 7 5.4'/%3E%3C/svg%3E")
       center / 1.6rem no-repeat,
     var(--color-primary-soft);
 }

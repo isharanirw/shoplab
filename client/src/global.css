@@ -1,48 +1,74 @@
 /*
  * ShopLab design system: tokens, base elements, buttons and form controls.
- * Light theme only, system fonts only, no external requests.
+ * One dark theme ("Petrol") for everyone, one self-hosted headline font, no external requests.
  * Rule for anything decorative: CSS backgrounds, masks and empty pseudo-elements. Never add text with
  * `content` and never change letter case with `text-transform`.
  */
+
+/* Gabarito (SIL Open Font License, see public/fonts/OFL.txt): latin subset, the bold weights only. */
+@font-face {
+  font-family: 'Gabarito';
+  font-style: normal;
+  font-weight: 700 900;
+  font-display: swap;
+  src: url('/fonts/gabarito-latin-700-900.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
 :root {
-  /* Colour: neutrals, the brand indigo and an orange accent for sales and calls to action. */
-  --color-bg: #f5f6fa;
-  --color-surface: #ffffff;
-  --color-surface-alt: #f0f2f8;
-  --color-text: #1b1e2e;
-  --color-muted: #50566b;
-  --color-border: #e1e3ee;
-  --color-border-strong: #6f7589;
-  --color-ink: #171a35;
-  --color-primary: #3538a8;
-  --color-primary-hover: #282a85;
-  --color-primary-soft: #eef0fd;
-  --color-primary-line: #c3c7f2;
-  --color-primary-text: #ffffff;
-  --color-accent: #c2410c;
-  --color-accent-hover: #9a3412;
-  --color-accent-soft: #fff1e8;
-  --color-focus: #b45309;
-  --color-danger: #b91c1c;
-  --color-danger-bg: #fef2f2;
-  --color-success: #166534;
-  --color-success-bg: #edfbf2;
-  --color-success-line: #a7e3bb;
-  --color-notice-bg: #171a35;
-  --color-notice-text: #eef0fd;
-  --color-disabled-bg: #eceef4;
-  --color-disabled-line: #d3d6e2;
-  --color-disabled-text: #5d6378;
+  color-scheme: dark;
+
+  /* Colour: petrol neutrals, a coral for actions and links, an orange for sales. */
+  --color-bg: #10232a;
+  --color-surface: #18313a;
+  --color-surface-alt: #22424d;
+  --color-text: #e3eff0;
+  --color-muted: #abc4c9;
+  --color-border: rgba(255, 255, 255, 0.11);
+  --color-border-strong: #7299a1;
+  --color-dash: rgba(255, 255, 255, 0.23);
+  --color-shade: rgba(0, 0, 0, 0.2);
+  /* Headings and names; --color-on-light is the text on the light category colours. */
+  --color-ink: #edf5f6;
+  --color-on-light: #171a2b;
+  --color-primary: #ffab91;
+  --color-primary-hover: #ffc2ae;
+  --color-primary-soft: #38424a;
+  --color-primary-line: #a98378;
+  --color-primary-text: #171a2b;
+  --color-accent: #ffb38a;
+  /* Solid fills that carry white: the sale tag and the button of a dialog that deletes something. */
+  --color-sale-fill: #c2410c;
+  --color-danger-fill: #c62828;
+  --color-danger-fill-hover: #a81f1f;
+  --color-focus: #ffffff;
+  --color-danger: #ffb3b3;
+  --color-danger-line: #ff9c9c;
+  --color-danger-bg: #3d2f37;
+  --color-success: #a6e3bd;
+  --color-success-bg: #244446;
+  --color-success-line: #4d8573;
+  --color-warning: #ffd98a;
+  --color-warning-bg: #453a24;
+  --color-warning-line: #8a6d2f;
+  --color-disabled-bg: #1f3a44;
+  --color-disabled-line: #3a5660;
+  --color-disabled-text: #9db4b9;
+  --color-star: #ffc46b;
+  --color-star-empty: #829ea6;
+  --hero-from: #1d5560;
+  --hero-to: #2c4468;
 
   /* Type scale. */
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  --font-display: 'Gabarito', var(--font);
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-md: 1rem;
   --text-lg: 1.125rem;
   --text-xl: 1.375rem;
   --text-2xl: 1.75rem;
-  --text-3xl: clamp(2rem, 1.3rem + 2.6vw, 3.1rem);
+  --text-3xl: clamp(2.6rem, 1.2rem + 4.6vw, 5.25rem);
 
   /* Spacing scale. */
   --space-1: 0.25rem;
@@ -56,12 +82,13 @@
 
   /* Shape. */
   --radius-sm: 6px;
-  --radius: 10px;
-  --radius-lg: 16px;
+  --radius: 12px;
+  --radius-lg: 20px;
+  --radius-xl: 28px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(23, 26, 53, 0.06), 0 1px 3px rgba(23, 26, 53, 0.05);
-  --shadow-md: 0 6px 18px rgba(23, 26, 53, 0.1);
-  --shadow-lg: 0 18px 48px rgba(23, 26, 53, 0.24);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
+  --shadow-md: 0 8px 22px -8px rgba(0, 0, 0, 0.45);
+  --shadow-lg: 0 24px 60px -16px rgba(0, 0, 0, 0.7);
 
   --container: 80rem;
   /* Side padding that keeps full-width bands lined up with the page container. */
@@ -75,7 +102,7 @@
   --icon-login: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h5v16h-5M4 12h11M11 8l4 4-4 4'/%3E%3C/svg%3E");
   --icon-logout: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4H5v16h5M9 12h11M16 8l4 4-4 4'/%3E%3C/svg%3E");
   --icon-register: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='8' r='4'/%3E%3Cpath d='M3 20.5c1-4 3.5-5.5 7-5.5 1.5 0 2.8.3 3.8.9M18 14v6M15 17h6'/%3E%3C/svg%3E");
-  --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2350566b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E");
+  --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3bdc2' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E");
   --icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 21s6.5-6 6.5-11.5a6.5 6.5 0 0 0-13 0C5.5 15 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.2'/%3E%3C/svg%3E");
   --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
   --icon-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");
@@ -97,7 +124,7 @@ html {
 
 body {
   margin: 0;
-  background: var(--color-bg);
+  background: radial-gradient(1100px 620px at 50% 60px, color-mix(in oklab, var(--hero-from) 55%, var(--color-bg)), var(--color-bg)) no-repeat var(--color-bg);
   color: var(--color-text);
   font-family: var(--font);
   font-size: var(--text-md);
@@ -114,13 +141,21 @@ h3 {
   letter-spacing: -0.015em;
 }
 
+h1,
+h2 {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
 h1 {
-  font-size: clamp(1.75rem, 1.4rem + 1.3vw, 2.25rem);
-  font-weight: 800;
+  font-size: clamp(2.1rem, 1.6rem + 2vw, 3rem);
+  font-weight: 900;
+  line-height: 1.05;
 }
 
 h2 {
   font-size: var(--text-xl);
+  font-weight: 800;
 }
 
 a {
@@ -142,8 +177,8 @@ img {
 }
 
 ::selection {
-  background: var(--color-primary-line);
-  color: var(--color-ink);
+  background: var(--color-primary);
+  color: var(--color-primary-text);
 }
 
 /* Utilities shared by many components. */
@@ -170,9 +205,9 @@ img {
   min-height: 2.75rem;
   padding: 0.55rem 1.2rem;
   border-radius: var(--radius);
-  border: 1.5px solid var(--color-primary-line);
-  background: var(--color-surface);
-  color: var(--color-primary);
+  border: 1.5px solid var(--color-border-strong);
+  background: transparent;
+  color: var(--color-text);
   cursor: pointer;
   text-align: center;
   text-decoration: none;
@@ -184,14 +219,14 @@ img {
 }
 
 .btn:hover:not(:disabled):not([aria-disabled='true']) {
-  background: var(--color-primary-soft);
-  border-color: var(--color-primary);
-  color: var(--color-primary-hover);
+  background: var(--color-surface-alt);
+  border-color: var(--color-text);
+  color: var(--color-ink);
 }
 
 /*
- * Primary actions (add to cart, check out, next, place order, save) share one indigo fill everywhere.
- * The orange accent is kept for prices, sale badges and the flash sale, never for buttons.
+ * Primary actions (add to cart, check out, next, place order, save) share one coral fill everywhere.
+ * The orange is kept for sale prices, sale tags and the flash sale, never for buttons.
  */
 .btn-primary {
   background: var(--color-primary);
@@ -208,13 +243,13 @@ img {
 
 /* Opens a confirm dialog for something that cannot be undone: a red outline (the dialog's own button is solid red). */
 .btn-danger {
-  border-color: var(--color-danger);
+  border-color: var(--color-danger-line);
   color: var(--color-danger);
 }
 
 .btn-danger:hover:not(:disabled):not([aria-disabled='true']) {
   background: var(--color-danger-bg);
-  border-color: var(--color-danger);
+  border-color: var(--color-danger-line);
   color: var(--color-danger);
 }
 
@@ -238,7 +273,7 @@ img {
 .btn.btn-cta {
   min-height: 3.1rem;
   font-size: 1.05rem;
-  box-shadow: 0 4px 12px rgba(53, 56, 168, 0.22);
+  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.7);
 }
 
 .btn.btn-cta:disabled,
@@ -265,14 +300,30 @@ select {
 
 input::placeholder,
 textarea::placeholder {
-  color: #646a7e;
+  color: var(--color-muted);
+  opacity: 1;
+}
+
+/* Browsers paint their own background on fields they filled in; keep ours. */
+input:-webkit-autofill,
+textarea:-webkit-autofill,
+select:-webkit-autofill {
+  -webkit-text-fill-color: var(--color-text);
+  caret-color: var(--color-text);
+  box-shadow: inset 0 0 0 5rem var(--color-surface-alt);
+}
+
+option,
+optgroup {
+  background: var(--color-surface);
+  color: var(--color-text);
 }
 
 /* Selects stay native; only the closed box is restyled. */
 select {
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2350566b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3bdc2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.65rem center;
   background-size: 1rem;
@@ -299,10 +350,10 @@ input[type='file']::file-selector-button {
   font-weight: 650;
   margin-right: 0.75rem;
   padding: 0.45rem 0.9rem;
-  border: 1.5px solid var(--color-primary-line);
+  border: 1.5px solid var(--color-border-strong);
   border-radius: var(--radius);
-  background: var(--color-surface);
-  color: var(--color-primary);
+  background: transparent;
+  color: var(--color-text);
   cursor: pointer;
 }
 

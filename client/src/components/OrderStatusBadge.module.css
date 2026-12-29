@@ -18,21 +18,21 @@
 }
 
 .processing {
-  background: #fef3c7;
-  color: #78350f;
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
 }
 
 .shipped {
-  background: #e0e7ff;
-  color: #282a85;
+  background: #2b3f66;
+  color: #c6d5ff;
 }
 
 .delivered {
-  background: #dcfce7;
-  color: #14532d;
+  background: var(--color-success-bg);
+  color: var(--color-success);
 }
 
 .cancelled {
-  background: #eef0f4;
-  color: #374151;
+  background: #2f444c;
+  color: #c3d3d7;
 }

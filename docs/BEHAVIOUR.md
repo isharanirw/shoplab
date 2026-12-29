@@ -352,7 +352,7 @@ Where the requirements are silent or ambiguous, ShopLab does the simplest determ
 ### Keyboard and screen readers
 - After a client-side move to another page (not a query-string change) focus moves to the page content (`main`), so a keyboard or screen reader user starts at the top of the new page. A page that places focus itself (the checkout step heading, an editor) keeps it.
 - Changing a filter, the sort or the page of a list keeps the page mounted: the control you used stays focused and the mobile filter panel stays open.
-- The focus ring is a 3 px dark amber outline with a 2 px gap (contrast at least 3:1 on the page, card and footer backgrounds). The skip link, landmarks (`header`, `nav` with labels, `main`, `footer`, the cookie banner as a labelled section), exactly one `h1` per page and a page title on every route are in place.
+- The focus ring is a 3 px white outline with a 2 px gap (contrast at least 3:1 on the page, card and footer backgrounds). The skip link, landmarks (`header`, `nav` with labels, `main`, `footer`, the cookie banner as a labelled section), exactly one `h1` per page and a page title on every route are in place.
 - Modals keep Tab inside the dialog. Two empty focus stops around the dialog catch a Tab that the browser sends past the first or last control (some browsers skip links when tabbing) and move focus to the other end. Escape and the dialog's own close button return focus to the control that opened it.
 - Toasts sit in a polite live region; errors use `role="alert"`. Loading spinners are `role="status"`.
 - In the mega-menu, moving the mouse or focus between categories only ever closes the panel that belongs to the item being left, so a click on a subcategory is never lost.

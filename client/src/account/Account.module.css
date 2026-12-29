@@ -114,7 +114,7 @@
 
 .defaultBadge {
   background: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-primary-text);
   border-radius: var(--radius-pill);
   padding: 0.05rem 0.65rem;
   font-size: var(--text-xs);

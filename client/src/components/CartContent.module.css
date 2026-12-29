@@ -13,7 +13,6 @@
   margin: 0;
   padding: 0;
   display: grid;
-  gap: 0.75rem;
 }
 
 .message {
@@ -26,7 +25,7 @@
   margin: 0.5rem 0;
   padding: 0.65rem 0.85rem;
   background: var(--color-danger-bg);
-  border: 1px solid var(--color-danger);
+  border: 1px solid var(--color-danger-line);
   border-radius: var(--radius);
   color: var(--color-danger);
 }
@@ -35,13 +34,26 @@
   margin: 1rem 0 0;
 }
 
+/* A receipt: rounded at the top, torn at the bottom, dashed lines between its parts. */
 .summary {
+  position: relative;
+  margin-bottom: 12px;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md);
-  padding: 1.4rem;
+  border-radius: 16px 16px 0 0;
+  padding: 1.5rem;
   align-self: start;
+}
+
+/* The torn paper edge of the receipt. */
+.summary::after {
+  content: '';
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  height: 12px;
+  background: conic-gradient(from -45deg at 50% 100%, var(--color-surface) 90deg, transparent 0) 0 0 / 24px 12px;
+  pointer-events: none;
 }
 
 .summary > :global(.btn) {
@@ -50,14 +62,14 @@
 }
 
 .summaryTitle {
-  font-size: var(--text-xl);
+  font-size: 1.75rem;
   margin-bottom: 0.25rem;
 }
 
 .count {
   margin: 0 0 1rem;
   padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 2px dashed var(--color-dash);
   color: var(--color-muted);
 }
 
@@ -65,7 +77,8 @@
   display: flex;
   justify-content: space-between;
   margin: 0 0 0.75rem;
-  font-size: var(--text-xl);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
   font-weight: 800;
 }
 
@@ -87,7 +100,7 @@
 .coupon {
   margin-bottom: 1.1rem;
   padding-bottom: 1.1rem;
-  border-bottom: 1px solid var(--color-border);
+  border-bottom: 2px dashed var(--color-dash);
 }
 
 .couponTitle {
@@ -129,7 +142,7 @@
   margin-top: 0.75rem;
   padding: 0.7rem 0.85rem;
   background: var(--color-success-bg);
-  border: 1px dashed #4ea56f;
+  border: 1px dashed var(--color-success-line);
   border-radius: var(--radius);
 }
 

@@ -41,8 +41,8 @@
 }
 
 .success {
-  border-left-color: #047857;
-  color: #047857;
+  border-left-color: var(--color-success);
+  color: var(--color-success);
 }
 
 .error {

@@ -56,7 +56,7 @@
   font: inherit;
   width: 100%;
   min-height: 2.5rem;
-  border: 1.5px solid var(--color-primary-line);
+  border: 1.5px solid var(--color-border-strong);
   border-radius: var(--radius-sm);
   background: var(--color-surface);
   color: var(--color-text);
@@ -73,7 +73,7 @@
 .disabled:hover {
   background: var(--color-surface-alt);
   border-color: transparent;
-  color: #555a6e;
+  color: var(--color-disabled-text);
   font-weight: 400;
   text-decoration: line-through;
   cursor: not-allowed;

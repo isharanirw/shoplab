@@ -1,4 +1,4 @@
-/* The frame page sits inside a white checkout panel. */
+/* The frame page sits inside a checkout panel of the same colour. */
 :global(body):has(.frame) {
   background: var(--color-surface);
 }
@@ -16,7 +16,7 @@
   height: 0.3rem;
   margin-bottom: 0.85rem;
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--color-primary), #7a63d6 60%, var(--color-accent));
+  background: linear-gradient(90deg, var(--color-primary), #bbaff2 60%, #9dbcf5);
 }
 
 .frame form > div {

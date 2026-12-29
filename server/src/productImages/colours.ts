@@ -73,24 +73,25 @@ export const N = {
 } as const;
 
 export interface CategoryTheme {
-  /** Light tint used for backgrounds. */
+  /** Background of the pictures. */
   bg: string;
-  /** Mid tint used for decorative shapes and floors. */
+  /** Deeper shade used for the second picture, decorative shapes and floors. */
   bg2: string;
-  /** Deeper tint used for lens rings and horizon bands. */
+  /** Deepest shade used for lens rings and horizon bands. */
   deep: string;
   /** Default accent colour name. */
   accent: string;
 }
 
+/** Category background colours. The site uses the same ones: client/src/components/CategoryTone.module.css. */
 export const CATEGORY_THEMES: Record<string, CategoryTheme> = {
-  Electronics: { bg: '#e8effc', bg2: '#d2e0f8', deep: '#a3bdea', accent: 'Teal' },
-  Clothing: { bg: '#fbeaf0', bg2: '#f4d3e0', deep: '#e3a6c0', accent: 'Pink' },
-  Home: { bg: '#f8f0e3', bg2: '#eddfc3', deep: '#d6bb8a', accent: 'Orange' },
-  Sports: { bg: '#e5f5ea', bg2: '#c8e8d2', deep: '#8fcba6', accent: 'Orange' },
-  Books: { bg: '#eeebfc', bg2: '#d9d3f6', deep: '#aca1ea', accent: 'Yellow' },
-  Toys: { bg: '#fef2d8', bg2: '#fbe0a6', deep: '#f2c065', accent: 'Red' },
-  General: { bg: '#eceff4', bg2: '#d9dee8', deep: '#aeb7c8', accent: 'Teal' },
+  Electronics: { bg: '#9dbcf5', bg2: '#86a9ea', deep: '#5c82cc', accent: 'Teal' },
+  Clothing: { bg: '#f0a8c3', bg2: '#e592b1', deep: '#c76a8d', accent: 'Pink' },
+  Home: { bg: '#e3c78f', bg2: '#d5b678', deep: '#ae8c4b', accent: 'Orange' },
+  Sports: { bg: '#97d3aa', bg2: '#80c396', deep: '#549c6e', accent: 'Orange' },
+  Books: { bg: '#bbaff2', bg2: '#a799e8', deep: '#7b6cc9', accent: 'Yellow' },
+  Toys: { bg: '#f3cf7c', bg2: '#e8bf62', deep: '#c49531', accent: 'Red' },
+  General: { bg: '#b4c0cf', bg2: '#a0aec0', deep: '#74859b', accent: 'Teal' },
 };
 
 export function themeFor(category: string): CategoryTheme {

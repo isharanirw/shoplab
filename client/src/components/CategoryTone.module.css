@@ -1,0 +1,40 @@
+/*
+ * One colour per product category, shared by the product pictures, the home tiles, the product page panel
+ * and the outline of a product card. --tone is the background of the pictures (views 1 and 3), --tone-2 the
+ * background of view 2. Keep them in step with server/src/productImages/colours.ts.
+ */
+.general {
+  --tone: #b4c0cf;
+  --tone-2: #a0aec0;
+}
+
+.electronics {
+  --tone: #9dbcf5;
+  --tone-2: #86a9ea;
+}
+
+.clothing {
+  --tone: #f0a8c3;
+  --tone-2: #e592b1;
+}
+
+.home {
+  --tone: #e3c78f;
+  --tone-2: #d5b678;
+}
+
+.sports {
+  --tone: #97d3aa;
+  --tone-2: #80c396;
+  --tone-3: #8fc6da;
+}
+
+.books {
+  --tone: #bbaff2;
+  --tone-2: #a799e8;
+}
+
+.toys {
+  --tone: #f3cf7c;
+  --tone-2: #e8bf62;
+}
