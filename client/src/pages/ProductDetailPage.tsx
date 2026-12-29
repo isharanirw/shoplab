@@ -28,6 +28,16 @@ const TABS: { id: TabId; label: string }[] = [
   { id: 'reviews', label: 'Reviews' },
 ];
 
+/** The backdrop beside the main picture on phones, in the colours of the category's illustrations. */
+const BACKDROPS: Record<string, string | undefined> = {
+  Electronics: styles.backdropElectronics,
+  Clothing: styles.backdropClothing,
+  Home: styles.backdropHome,
+  Sports: styles.backdropSports,
+  Books: styles.backdropBooks,
+  Toys: styles.backdropToys,
+};
+
 export function ProductDetailPage() {
   const { id } = useParams();
   const validId = id !== undefined && /^[1-9]\d{0,8}$/.test(id);
@@ -113,7 +123,7 @@ function ProductView({ product: initialProduct }: { product: ProductDetail }) {
 
       <div className={styles.top}>
         <div className={styles.gallery}>
-          <div className={styles.main} data-testid="gallery-main">
+          <div className={`${styles.main} ${BACKDROPS[product.category] ?? ''}`} data-testid="gallery-main">
             <ProductImage key={imageIndex} item={product} index={imageIndex} priority />
           </div>
           <ul className={styles.thumbs} aria-label="Product images">

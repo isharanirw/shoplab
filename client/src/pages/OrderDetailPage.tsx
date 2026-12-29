@@ -145,7 +145,7 @@ function OrderDetail({ initial }: { initial: Order }) {
         <p>
           <button
             type="button"
-            className="btn"
+            className="btn btn-danger"
             onClick={() => {
               setCancelError(null);
               setNotice(null);

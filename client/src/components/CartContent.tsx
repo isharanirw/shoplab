@@ -99,7 +99,7 @@ export function CartContent(props: CartContentProps) {
           ))}
         </ul>
         <p className={styles.clearRow}>
-          <button type="button" className="btn btn-small" onClick={() => setClearOpen(true)} disabled={busy} data-testid="clear-cart">
+          <button type="button" className="btn btn-small btn-danger" onClick={() => setClearOpen(true)} disabled={busy} data-testid="clear-cart">
             Clear cart
           </button>
         </p>

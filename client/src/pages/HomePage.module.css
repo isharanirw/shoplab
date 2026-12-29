@@ -281,4 +281,9 @@
   .categoryList {
     grid-template-columns: repeat(6, minmax(0, 1fr));
   }
+
+  /* The 8 featured products fill two full rows of 4 (the listing grid keeps its own columns). */
+  .featured > ul {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
 }
