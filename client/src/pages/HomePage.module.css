@@ -2,9 +2,9 @@
   position: relative;
   overflow: hidden;
   isolation: isolate;
-  background: linear-gradient(118deg, #1d1f5e 0%, #3538a8 55%, #5a43c4 100%);
-  color: #ffffff;
-  border-radius: var(--radius-lg);
+  background: linear-gradient(120deg, var(--hero-from), var(--hero-to));
+  color: var(--color-text);
+  border-radius: var(--radius-xl);
   padding: 1.25rem 1.25rem 1.35rem;
   margin-bottom: 1rem;
 }
@@ -27,36 +27,21 @@
 }
 
 .hero h1 {
-  color: #ffffff;
-  font-size: 1.65rem;
-  letter-spacing: -0.03em;
-  line-height: 1.1;
-  max-width: 58%;
+  font-size: clamp(1.7rem, 8.6vw, 2.5rem);
+  line-height: 1;
+  max-width: 64%;
   margin-bottom: 0.5rem;
 }
 
-.hero :focus-visible {
-  outline-color: #fbbf24;
-}
-
 .hero [data-testid='loading-spinner'] {
-  color: #e4e6ff;
+  color: var(--color-text);
 }
 
 .hero > a {
-  background: #ffffff;
-  border-color: #ffffff;
-  color: var(--color-primary);
   min-height: 3.1rem;
   padding-inline: 1.75rem;
   border-radius: var(--radius-pill);
   font-size: 1.05rem;
-}
-
-.hero > a:hover:not(:disabled) {
-  background: var(--color-accent-soft);
-  border-color: var(--color-accent-soft);
-  color: var(--color-accent-hover);
 }
 
 .bannerClick {
@@ -66,7 +51,6 @@
 .banner {
   font-size: var(--text-md);
   line-height: 1.45;
-  color: #e4e6ff;
   max-width: 58%;
   margin: 0 0 1rem;
 }
@@ -117,7 +101,7 @@
   min-width: 8.5rem;
   padding: 0.3rem 0.8rem;
   border-radius: var(--radius);
-  background: var(--color-ink);
+  background: #171a35;
   font-size: var(--text-xl);
   font-weight: 800;
   font-variant-numeric: tabular-nums;
@@ -130,18 +114,8 @@
 }
 
 .section > h2 {
-  font-size: var(--text-2xl);
+  font-size: 2.25rem;
   margin-bottom: 1.25rem;
-}
-
-.section > h2::after {
-  content: '';
-  display: block;
-  width: 3rem;
-  height: 4px;
-  margin-top: 0.4rem;
-  border-radius: var(--radius-pill);
-  background: var(--color-accent);
 }
 
 .categoryList {
@@ -157,7 +131,7 @@
   display: flex;
 }
 
-/* A tile: a decorative category illustration above the link text. */
+/* A tile in the category colour: a decorative category illustration above the link text. */
 /* Two classes, so the narrow-screen link rule in global.css does not override the tile. */
 .categoryList .categoryLink {
   margin: 0;
@@ -166,24 +140,23 @@
   flex-direction: column;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.6rem 0.6rem 0.8rem;
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  padding: 0 0 0.9rem;
+  overflow: hidden;
+  background: var(--tone, var(--color-surface-alt));
+  border: 0;
   border-radius: var(--radius-lg);
-  color: var(--color-ink);
+  color: var(--color-on-light);
   text-decoration: none;
+  font-size: 1.05rem;
   font-weight: 700;
-  transition:
-    border-color 0.12s ease,
-    box-shadow 0.12s ease;
+  transition: box-shadow 0.12s ease;
 }
 
 .categoryList .categoryLink::before {
   content: '';
   width: 100%;
-  aspect-ratio: 4 / 3;
-  border-radius: var(--radius);
-  background: var(--color-surface-alt) var(--tile) center / cover no-repeat;
+  aspect-ratio: 1 / 0.92;
+  background: var(--tile) center / cover no-repeat;
 }
 
 .categoryList li[data-category='Electronics'] {
@@ -211,9 +184,10 @@
 }
 
 .categoryList .categoryLink:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
-  box-shadow: var(--shadow-md);
+  color: var(--color-on-light);
+  box-shadow:
+    0 0 0 4px var(--color-bg),
+    0 0 0 8px var(--tone);
 }
 
 @media (max-width: 47.99rem) {
@@ -223,6 +197,7 @@
   }
 
   .section > h2 {
+    font-size: 1.85rem;
     margin-bottom: 1rem;
   }
 }
@@ -254,15 +229,15 @@
 
   .hero h1 {
     font-size: var(--text-3xl);
-    line-height: 1.08;
-    max-width: 24rem;
+    line-height: 0.98;
+    max-width: 46%;
     margin-bottom: 1rem;
   }
 
   .banner {
     font-size: var(--text-lg);
     line-height: inherit;
-    max-width: 24rem;
+    max-width: 42%;
     margin-bottom: 1.5rem;
   }
 }
@@ -271,11 +246,6 @@
   .hero {
     padding: 4rem 3.5rem;
     min-height: 27rem;
-  }
-
-  .hero h1,
-  .banner {
-    max-width: 32rem;
   }
 
   .categoryList {

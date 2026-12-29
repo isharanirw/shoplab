@@ -23,26 +23,19 @@
 
 /* The header is deliberately not sticky, so it never covers content that scrolled under it. */
 .header {
-  background: var(--color-surface);
-  border-bottom: 1px solid var(--color-border);
-  box-shadow: var(--shadow-sm);
   position: relative;
   z-index: 20;
 }
 
 .topBar {
-  background: var(--color-ink);
-  color: var(--color-notice-text);
+  background: var(--color-shade);
+  color: var(--color-muted);
   padding: 0.35rem var(--gutter);
   font-size: var(--text-sm);
 }
 
-.topBar :focus-visible {
-  outline-color: #fbbf24;
-}
-
 .topBar .linkButton {
-  color: #ffffff;
+  color: var(--color-text);
 }
 
 .shippingTo {
@@ -75,9 +68,10 @@
   display: inline-flex;
   align-items: center;
   gap: 0.5rem;
-  font-size: 1.5rem;
+  font-family: var(--font-display);
+  font-size: 1.65rem;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: -0.01em;
   color: var(--color-ink);
   text-decoration: none;
 }
@@ -198,14 +192,15 @@
 
 .badge {
   position: absolute;
+  z-index: 1;
   top: 0.05rem;
   left: calc(50% + 0.3rem);
   min-width: 1.25rem;
   padding: 0 0.3rem;
-  border: 2px solid var(--color-surface);
+  border: 2px solid var(--color-bg);
   border-radius: var(--radius-pill);
-  background: var(--color-accent);
-  color: #ffffff;
+  background: var(--color-primary);
+  color: var(--color-primary-text);
   font-size: 0.7rem;
   font-weight: 800;
   line-height: 1.05rem;
@@ -275,16 +270,12 @@
 
 /*
  * Footer: brand mark and line, links and back-to-top on the first row; the demo notice and a row of
- * generic card shapes under a divider. The glow, dot pattern, mark and cards are CSS backgrounds only.
+ * generic card shapes under a divider. The mark and cards are CSS backgrounds only.
  */
 .footer {
-  background:
-    radial-gradient(38rem 16rem at 8% 0%, rgba(90, 67, 196, 0.32), transparent 70%),
-    radial-gradient(30rem 14rem at 96% 100%, rgba(194, 65, 12, 0.16), transparent 70%),
-    radial-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1.5px) 0 0 / 18px 18px,
-    var(--color-notice-bg);
-  color: var(--color-notice-text);
-  border-top: 4px solid var(--color-primary);
+  background: var(--color-shade);
+  color: var(--color-text);
+  border-top: 1px solid var(--color-border);
   padding: 2.25rem var(--gutter) 1.5rem;
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -320,15 +311,11 @@
   opacity: 0.92;
 }
 
-.footer :focus-visible {
-  outline-color: #fbbf24;
-}
-
 .tagline {
   grid-area: tagline;
   margin: 0;
   max-width: 22rem;
-  color: #e4e6ff;
+  color: var(--color-text);
   font-size: var(--text-md);
   font-weight: 650;
   line-height: 1.4;
@@ -340,24 +327,24 @@
   width: 100%;
   padding-top: 1.1rem;
   border-top: 1px solid rgba(255, 255, 255, 0.14);
-  color: #c9cdea;
+  color: var(--color-muted);
   font-size: var(--text-sm);
 }
 
 .footerNav {
   grid-area: links;
-  color: #9197c4;
+  color: var(--color-muted);
 }
 
 .footerNav a {
-  color: #ffffff;
+  color: var(--color-text);
   font-weight: 650;
   text-decoration: none;
   margin-inline: 0.35rem;
 }
 
 .footerNav a:hover {
-  color: #ffffff;
+  color: var(--color-primary-hover);
   text-decoration: underline;
 }
 
@@ -370,9 +357,9 @@
   height: 2.75rem;
   padding: 0;
   background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.3);
+  border: 1px solid var(--color-border-strong);
   border-radius: 50%;
-  color: var(--color-notice-text);
+  color: var(--color-text);
   cursor: pointer;
 }
 

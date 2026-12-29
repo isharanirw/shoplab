@@ -9,7 +9,7 @@
 .spinner {
   width: 1.5rem;
   height: 1.5rem;
-  border: 3px solid var(--color-primary-line);
+  border: 3px solid var(--color-disabled-line);
   border-top-color: var(--color-primary);
   border-radius: 50%;
   animation: spin 0.9s linear infinite;
@@ -30,7 +30,7 @@
 .error {
   position: relative;
   background: var(--color-danger-bg);
-  border: 1px solid #f3b4b4;
+  border: 1px solid #7d4a50;
   border-left: 5px solid var(--color-danger);
   color: var(--color-danger);
   border-radius: var(--radius);
@@ -48,7 +48,7 @@
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #e7e9f2 25%, #f3f4f9 50%, #e7e9f2 75%);
+  background: linear-gradient(90deg, #22424d 25%, #2b4f5b 50%, #22424d 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
   border-radius: var(--radius);

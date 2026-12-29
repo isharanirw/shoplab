@@ -16,7 +16,7 @@
   height: 2.5rem;
   border-radius: 50%;
   background:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23b91c1c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5'/%3E%3C/svg%3E")
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ffb3b3' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7h14M10 7V5h4v2M7 7l1 12h8l1-12M10 11v5M14 11v5'/%3E%3C/svg%3E")
       center / 1.35rem no-repeat,
     var(--color-danger-bg);
 }
@@ -35,13 +35,13 @@
 }
 
 .actions .danger:not(:disabled):not([aria-disabled='true']) {
-  background: var(--color-danger);
-  border-color: var(--color-danger);
+  background: var(--color-danger-fill);
+  border-color: var(--color-danger-fill);
   color: #ffffff;
 }
 
 .actions .danger:hover:not(:disabled):not([aria-disabled='true']) {
-  background: #991b1b;
-  border-color: #991b1b;
+  background: var(--color-danger-fill-hover);
+  border-color: var(--color-danger-fill-hover);
   color: #ffffff;
 }

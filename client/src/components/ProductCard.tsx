@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import type { ProductSummary } from '../api/types';
 import { useCart } from '../cart/CartContext';
 import { WishlistButton } from '../wishlist/WishlistButton';
+import { categoryTone } from './categoryTone';
 import { Price } from './Price';
 import { ProductImage } from './ProductImage';
 import { StarRating } from './StarRating';
@@ -48,7 +49,7 @@ export function ProductCard({ product, onQuickView, showWishlistButton = true, p
   }
 
   return (
-    <article className={styles.card} data-testid={`product-card-${product.id}`} aria-labelledby={nameId}>
+    <article className={`${styles.card} ${categoryTone(product.category)}`} data-testid={`product-card-${product.id}`} aria-labelledby={nameId}>
       <Link to={`/products/${product.id}`} className={styles.imageLink} tabIndex={-1} aria-hidden="true">
         <ProductImage item={product} decorative priority={priority} />
       </Link>

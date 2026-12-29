@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import type { ListResponse, ProductSummary, Promotions } from '../api/types';
 import { useCategories } from '../components/CategoriesContext';
 import { categoryHref } from '../components/CategoryNav';
+import { categoryTone } from '../components/categoryTone';
 import { ErrorState, Spinner } from '../components/Feedback';
 import { ProductGrid, ProductGridSkeleton } from '../components/ProductGrid';
 import { useFetch } from '../hooks/useFetch';
@@ -68,7 +69,7 @@ export function HomePage() {
         {categories.status === 'success' && (
           <ul className={styles.categoryList} data-testid="category-links">
             {categories.data.data.map((c) => (
-              <li key={c.name} data-category={c.name}>
+              <li key={c.name} className={categoryTone(c.name)} data-category={c.name}>
                 <Link to={categoryHref(c.name)} className={styles.categoryLink}>
                   {c.name}
                 </Link>

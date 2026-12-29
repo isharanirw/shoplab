@@ -5,6 +5,7 @@ import { api } from '../api/client';
 import type { ListResponse, ProductDetail, Review } from '../api/types';
 import { ReviewComposer } from '../reviews/ReviewComposer';
 import reviewStyles from '../reviews/Reviews.module.css';
+import { categoryTone } from '../components/categoryTone';
 import { ErrorState, Spinner } from '../components/Feedback';
 import { Pagination } from '../components/Pagination';
 import { Price } from '../components/Price';
@@ -27,16 +28,6 @@ const TABS: { id: TabId; label: string }[] = [
   { id: 'specs', label: 'Specs' },
   { id: 'reviews', label: 'Reviews' },
 ];
-
-/** The backdrop beside the main picture on phones, in the colours of the category's illustrations. */
-const BACKDROPS: Record<string, string | undefined> = {
-  Electronics: styles.backdropElectronics,
-  Clothing: styles.backdropClothing,
-  Home: styles.backdropHome,
-  Sports: styles.backdropSports,
-  Books: styles.backdropBooks,
-  Toys: styles.backdropToys,
-};
 
 export function ProductDetailPage() {
   const { id } = useParams();
@@ -121,9 +112,9 @@ function ProductView({ product: initialProduct }: { product: ProductDetail }) {
         <Link to="/products">Products</Link> / <Link to={categoryHref(product.category)}>{product.category}</Link>
       </nav>
 
-      <div className={styles.top}>
+      <div className={`${styles.top} ${categoryTone(product.category)}`}>
         <div className={styles.gallery}>
-          <div className={`${styles.main} ${BACKDROPS[product.category] ?? ''}`} data-testid="gallery-main">
+          <div className={styles.main} data-testid="gallery-main">
             <ProductImage key={imageIndex} item={product} index={imageIndex} priority />
           </div>
           <ul className={styles.thumbs} aria-label="Product images">

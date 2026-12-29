@@ -29,7 +29,7 @@
 .nav .navLinkActive,
 .nav .navLinkActive:hover {
   background: var(--color-primary);
-  color: #ffffff;
+  color: var(--color-primary-text);
 }
 
 .cards {
@@ -141,7 +141,7 @@
 }
 
 .table tbody tr:hover {
-  background: #f8f9fd;
+  background: #1d3942;
 }
 
 .table tbody tr:last-child th,
@@ -188,18 +188,18 @@
 }
 
 .badgeActive {
-  background: #dcfce7;
-  color: #14532d;
+  background: var(--color-success-bg);
+  color: var(--color-success);
 }
 
 .badgeInactive {
-  background: #eef0f4;
-  color: #374151;
+  background: #2f444c;
+  color: #c3d3d7;
 }
 
 .badgeLocked {
-  background: #fee2e2;
-  color: #7f1d1d;
+  background: var(--color-danger-bg);
+  color: var(--color-danger);
 }
 
 .priceNow {
@@ -233,7 +233,7 @@
 
 .alert {
   background: var(--color-danger-bg);
-  border: 1px solid var(--color-danger);
+  border: 1px solid var(--color-danger-line);
   color: var(--color-danger);
   border-radius: var(--radius);
   padding: 0.65rem 0.9rem;

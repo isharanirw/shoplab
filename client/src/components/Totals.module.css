@@ -22,8 +22,9 @@
 .total {
   margin-top: 0.5rem;
   padding-top: 0.75rem;
-  border-top: 2px solid var(--color-border);
-  font-size: var(--text-xl);
+  border-top: 2px dashed var(--color-dash);
+  font-family: var(--font-display);
+  font-size: 1.6rem;
   font-weight: 800;
   color: var(--color-ink);
 }

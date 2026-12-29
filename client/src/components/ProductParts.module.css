@@ -14,12 +14,12 @@
 }
 
 .stars {
-  color: #b45309;
+  color: var(--color-star);
   letter-spacing: 0.05em;
 }
 
 .starsEmpty {
-  color: #9ca3af;
+  color: var(--color-star-empty);
 }
 
 .ratingText {
@@ -57,18 +57,19 @@
 }
 
 .badgeLow {
-  background: #fef5dd;
-  color: #7c4a03;
-  border-color: #f5d07a;
+  background: var(--color-warning-bg);
+  color: var(--color-warning);
+  border-color: var(--color-warning-line);
 }
 
 .badgeOut {
   background: var(--color-danger-bg);
-  color: #8f1414;
-  border-color: #f5b5b5;
+  color: var(--color-danger);
+  border-color: #8f4a50;
 }
 
 .price {
+  font-family: var(--font-display);
   font-weight: 800;
   color: var(--color-ink);
   letter-spacing: -0.01em;
@@ -80,6 +81,7 @@
 }
 
 .originalPrice {
+  font-family: var(--font);
   color: var(--color-muted);
   font-weight: 400;
   font-size: 0.78em;
