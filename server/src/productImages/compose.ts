@@ -145,7 +145,7 @@ function scene(kind: SceneKind, theme: CategoryTheme): { bg: string; ground: num
       return {
         ground: 314,
         bg:
-          R(0, 0, 400, 400, '#d9f0f8', 0, NS) +
+          R(0, 0, 400, 400, '#8fc6da', 0, NS) +
           C(332, 78, 38, '#ffd978', NS) +
           E(90, 90, 52, 18, N.white, NS) +
           E(130, 78, 36, 16, N.white, NS) +

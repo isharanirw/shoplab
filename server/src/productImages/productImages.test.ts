@@ -80,6 +80,15 @@ describe('the motif library and product mapping', () => {
     expect(FALLBACK_FILES).toContain('general');
   });
 
+  it('uses the same category background colours as the site', () => {
+    const css = fs.readFileSync(path.join(root, 'client', 'src', 'components', 'CategoryTone.module.css'), 'utf8');
+    for (const [name, theme] of Object.entries(CATEGORY_THEMES)) {
+      const rule = new RegExp(`\\.${name.toLowerCase()} \\{([^}]*)\\}`).exec(css)?.[1] ?? '';
+      expect(rule, name).toContain(`--tone: ${theme.bg};`);
+      expect(rule, name).toContain(`--tone-2: ${theme.bg2};`);
+    }
+  });
+
   it('only names motifs and colours that exist', () => {
     for (const art of PRODUCT_ART) {
       expect(MOTIFS[art.motif], `product ${art.id}: motif ${art.motif}`).toBeDefined();
