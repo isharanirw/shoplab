@@ -16,7 +16,7 @@
   height: 0.3rem;
   margin-bottom: 0.85rem;
   border-radius: var(--radius-pill);
-  background: linear-gradient(90deg, var(--color-primary), #bbaff2 60%, #9dbcf5);
+  background: linear-gradient(90deg, var(--color-primary-line), #bbaff2 60%, #9dbcf5);
 }
 
 .frame form > div {

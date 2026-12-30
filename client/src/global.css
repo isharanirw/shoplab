@@ -1,6 +1,6 @@
 /*
  * ShopLab design system: tokens, base elements, buttons and form controls.
- * One dark theme ("Petrol") for everyone, one self-hosted headline font, no external requests.
+ * One light theme ("Pale aqua") for everyone, one self-hosted headline font, no external requests.
  * Rule for anything decorative: CSS backgrounds, masks and empty pseudo-elements. Never add text with
  * `content` and never change letter case with `text-transform`.
  */
@@ -16,48 +16,55 @@
 }
 
 :root {
-  color-scheme: dark;
+  color-scheme: light;
 
-  /* Colour: petrol neutrals, a coral for actions and links, an orange for sales. */
-  --color-bg: #10232a;
-  --color-surface: #18313a;
-  --color-surface-alt: #22424d;
-  --color-text: #e3eff0;
-  --color-muted: #abc4c9;
-  --color-border: rgba(255, 255, 255, 0.11);
-  --color-border-strong: #7299a1;
-  --color-dash: rgba(255, 255, 255, 0.23);
-  --color-shade: rgba(0, 0, 0, 0.2);
-  /* Headings and names; --color-on-light is the text on the light category colours. */
-  --color-ink: #edf5f6;
+  /* Colour: a pale blue-green page, near-white cards, aqua fills, an orange for sales. */
+  --color-bg: #e2edee;
+  --color-surface: #fbfdfd;
+  --color-surface-alt: #d2e3e5;
+  --color-text: #17333a;
+  --color-muted: #48656b;
+  --color-border: rgba(23, 51, 58, 0.15);
+  --color-border-strong: #64848a;
+  --color-dash: rgba(23, 51, 58, 0.26);
+  /* Headings and names; --color-on-light is the text on the category colours. */
+  --color-ink: #17333a;
   --color-on-light: #171a2b;
-  --color-primary: #ffab91;
-  --color-primary-hover: #ffc2ae;
-  --color-primary-soft: #38424a;
-  --color-primary-line: #a98378;
-  --color-primary-text: #171a2b;
-  --color-accent: #ffb38a;
+  /*
+   * Buttons are a pale aqua fill with dark text and a darker edge (--color-primary-line). The fill is too
+   * light to stand alone, so text and icons use --color-link and anything selected --color-selected.
+   */
+  --color-primary: #ade0dc;
+  --color-primary-hover: #97d5d0;
+  --color-primary-soft: #def0ef;
+  --color-primary-line: #3c868a;
+  --color-primary-text: #17333a;
+  --color-link: #1a5f6a;
+  --color-link-hover: #0f434c;
+  --color-selected: #1a5f6a;
+  --color-selected-text: #ffffff;
+  --color-accent: #b83a0c;
   /* Solid fills that carry white: the sale tag and the button of a dialog that deletes something. */
   --color-sale-fill: #c2410c;
   --color-danger-fill: #c62828;
   --color-danger-fill-hover: #a81f1f;
-  --color-focus: #ffffff;
-  --color-danger: #ffb3b3;
-  --color-danger-line: #ff9c9c;
-  --color-danger-bg: #3d2f37;
-  --color-success: #a6e3bd;
-  --color-success-bg: #244446;
-  --color-success-line: #4d8573;
-  --color-warning: #ffd98a;
-  --color-warning-bg: #453a24;
-  --color-warning-line: #8a6d2f;
-  --color-disabled-bg: #1f3a44;
-  --color-disabled-line: #3a5660;
-  --color-disabled-text: #9db4b9;
-  --color-star: #ffc46b;
-  --color-star-empty: #829ea6;
-  --hero-from: #1d5560;
-  --hero-to: #2c4468;
+  --color-focus: #17333a;
+  --color-danger: #b01c1c;
+  --color-danger-line: #c23b3b;
+  --color-danger-bg: #fdebea;
+  --color-success: #14572e;
+  --color-success-bg: #e3f5e9;
+  --color-success-line: #55a273;
+  --color-warning: #6b4700;
+  --color-warning-bg: #fff0cc;
+  --color-warning-line: #c4942a;
+  --color-disabled-bg: #e3eaeb;
+  --color-disabled-line: #b7c8ca;
+  --color-disabled-text: #4f6267;
+  --color-star: #944d00;
+  --color-star-empty: #687d82;
+  --hero-from: #c2e7e3;
+  --hero-to: #d6e8f3;
 
   /* Type scale. */
   --font: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
@@ -86,9 +93,9 @@
   --radius-lg: 20px;
   --radius-xl: 28px;
   --radius-pill: 999px;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.2);
-  --shadow-md: 0 8px 22px -8px rgba(0, 0, 0, 0.45);
-  --shadow-lg: 0 24px 60px -16px rgba(0, 0, 0, 0.7);
+  --shadow-sm: 0 1px 3px rgba(23, 51, 58, 0.14);
+  --shadow-md: 0 8px 22px -8px rgba(23, 51, 58, 0.3);
+  --shadow-lg: 0 24px 60px -16px rgba(23, 51, 58, 0.45);
 
   --container: 80rem;
   /* Side padding that keeps full-width bands lined up with the page container. */
@@ -102,7 +109,7 @@
   --icon-login: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M14 4h5v16h-5M4 12h11M11 8l4 4-4 4'/%3E%3C/svg%3E");
   --icon-logout: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 4H5v16h5M9 12h11M16 8l4 4-4 4'/%3E%3C/svg%3E");
   --icon-register: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='8' r='4'/%3E%3Cpath d='M3 20.5c1-4 3.5-5.5 7-5.5 1.5 0 2.8.3 3.8.9M18 14v6M15 17h6'/%3E%3C/svg%3E");
-  --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3bdc2' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E");
+  --icon-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2348656b' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='6.5'/%3E%3Cpath d='M16 16l4.5 4.5'/%3E%3C/svg%3E");
   --icon-pin: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linejoin='round'%3E%3Cpath d='M12 21s6.5-6 6.5-11.5a6.5 6.5 0 0 0-13 0C5.5 15 12 21 12 21z'/%3E%3Ccircle cx='12' cy='9.5' r='2.2'/%3E%3C/svg%3E");
   --icon-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E");
   --icon-cross: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M7 7l10 10M17 7L7 17'/%3E%3C/svg%3E");
@@ -124,7 +131,7 @@ html {
 
 body {
   margin: 0;
-  background: radial-gradient(1100px 620px at 50% 60px, color-mix(in oklab, var(--hero-from) 55%, var(--color-bg)), var(--color-bg)) no-repeat var(--color-bg);
+  background: var(--color-bg);
   color: var(--color-text);
   font-family: var(--font);
   font-size: var(--text-md);
@@ -159,12 +166,12 @@ h2 {
 }
 
 a {
-  color: var(--color-primary);
+  color: var(--color-link);
   text-underline-offset: 0.18em;
 }
 
 a:hover {
-  color: var(--color-primary-hover);
+  color: var(--color-link-hover);
 }
 
 :focus-visible {
@@ -225,18 +232,18 @@ img {
 }
 
 /*
- * Primary actions (add to cart, check out, next, place order, save) share one coral fill everywhere.
+ * Primary actions (add to cart, check out, next, place order, save) share one aqua fill and its darker edge everywhere.
  * The orange is kept for sale prices, sale tags and the flash sale, never for buttons.
  */
 .btn-primary {
   background: var(--color-primary);
-  border-color: var(--color-primary);
+  border-color: var(--color-primary-line);
   color: var(--color-primary-text);
 }
 
 .btn-primary:hover:not(:disabled):not([aria-disabled='true']) {
   background: var(--color-primary-hover);
-  border-color: var(--color-primary-hover);
+  border-color: var(--color-link);
   color: var(--color-primary-text);
   box-shadow: var(--shadow-md);
 }
@@ -273,7 +280,7 @@ img {
 .btn.btn-cta {
   min-height: 3.1rem;
   font-size: 1.05rem;
-  box-shadow: 0 10px 24px -12px rgba(0, 0, 0, 0.7);
+  box-shadow: 0 10px 24px -14px rgba(23, 51, 58, 0.5);
 }
 
 .btn.btn-cta:disabled,
@@ -295,7 +302,7 @@ img {
 input,
 textarea,
 select {
-  accent-color: var(--color-primary);
+  accent-color: var(--color-selected);
 }
 
 input::placeholder,
@@ -323,7 +330,7 @@ optgroup {
 select {
   appearance: none;
   -webkit-appearance: none;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a3bdc2' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2348656b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
   background-position: right 0.65rem center;
   background-size: 1rem;

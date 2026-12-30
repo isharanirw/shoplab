@@ -23,13 +23,13 @@
 
 .nav .navLink:hover {
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--color-link);
 }
 
 .nav .navLinkActive,
 .nav .navLinkActive:hover {
-  background: var(--color-primary);
-  color: var(--color-primary-text);
+  background: var(--color-selected);
+  color: var(--color-selected-text);
 }
 
 .cards {
@@ -53,7 +53,7 @@
   width: 2.25rem;
   height: 2.25rem;
   margin-bottom: 0.75rem;
-  background: var(--color-primary);
+  background: var(--color-link);
   mask: var(--icon-box) center / contain no-repeat;
 }
 
@@ -141,7 +141,7 @@
 }
 
 .table tbody tr:hover {
-  background: #1d3942;
+  background: #edf5f5;
 }
 
 .table tbody tr:last-child th,
@@ -193,8 +193,8 @@
 }
 
 .badgeInactive {
-  background: #2f444c;
-  color: #c3d3d7;
+  background: #dbe3e5;
+  color: #41555a;
 }
 
 .badgeLocked {

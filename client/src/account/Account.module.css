@@ -92,8 +92,9 @@
 }
 
 .addressCard:has(input:checked) {
-  border-color: var(--color-primary);
+  border-color: var(--color-selected);
   background: var(--color-primary-soft);
+  box-shadow: inset 0 0 0 1px var(--color-selected);
 }
 
 .addressText {
@@ -113,8 +114,8 @@
 }
 
 .defaultBadge {
-  background: var(--color-primary);
-  color: var(--color-primary-text);
+  background: var(--color-selected);
+  color: var(--color-selected-text);
   border-radius: var(--radius-pill);
   padding: 0.05rem 0.65rem;
   font-size: var(--text-xs);
@@ -200,7 +201,7 @@
   flex: none;
   width: 1.75rem;
   height: 1.75rem;
-  background: var(--color-primary);
+  background: var(--color-link);
   mask: var(--icon-box) center / contain no-repeat;
 }
 
@@ -209,8 +210,8 @@
 }
 
 .links li a:hover {
-  border-color: var(--color-primary);
-  color: var(--color-primary);
+  border-color: var(--color-link);
+  color: var(--color-link);
   box-shadow: var(--shadow-md);
 }
 

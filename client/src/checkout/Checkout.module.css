@@ -67,14 +67,14 @@
 }
 
 .stepCurrent {
-  border-bottom-color: var(--color-primary);
-  color: var(--color-primary);
+  border-bottom-color: var(--color-selected);
+  color: var(--color-link);
   font-weight: 800;
 }
 
 .stepCurrent .stepNumber {
-  background: var(--color-primary);
-  color: var(--color-primary-text);
+  background: var(--color-selected);
+  color: var(--color-selected-text);
 }
 
 .stepDone {
@@ -84,7 +84,7 @@
 
 .stepDone .stepNumber {
   background: var(--color-success);
-  color: var(--color-on-light);
+  color: #ffffff;
 }
 
 .panel {
@@ -178,8 +178,9 @@
 }
 
 .choice:has(input:checked) {
-  border-color: var(--color-primary);
+  border-color: var(--color-selected);
   background: var(--color-primary-soft);
+  box-shadow: inset 0 0 0 1px var(--color-selected);
 }
 
 .choice input {
@@ -257,7 +258,7 @@
   padding: 0.25rem 0;
   background: none;
   border: 0;
-  color: var(--color-primary);
+  color: var(--color-link);
   text-decoration: underline;
   text-underline-offset: 0.18em;
   cursor: pointer;

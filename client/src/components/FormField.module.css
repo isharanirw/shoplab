@@ -29,7 +29,7 @@ select.input {
 }
 
 .input:hover:not(:disabled):not([readonly]) {
-  border-color: var(--color-primary);
+  border-color: var(--color-text);
 }
 
 .input:disabled,
