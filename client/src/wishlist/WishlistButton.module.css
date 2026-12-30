@@ -23,7 +23,7 @@
   border-color: var(--color-danger);
 }
 
-/* The picture behind it is light, so the white focus ring gets a dark edge. */
+/* A light edge keeps the dark focus ring clear of the picture behind it. */
 .heart:focus-visible {
   box-shadow: 0 0 0 7px var(--color-bg);
 }

@@ -68,7 +68,7 @@
 
 .dropTarget,
 .dropTarget:hover {
-  border-color: var(--color-primary);
+  border-color: var(--color-selected);
   box-shadow: 0 0 0 3px var(--color-primary-line);
 }
 
@@ -106,7 +106,7 @@
 }
 
 .name a:hover {
-  color: var(--color-primary);
+  color: var(--color-link);
   text-decoration: underline;
 }
 

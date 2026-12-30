@@ -23,8 +23,8 @@
 }
 
 .shipped {
-  background: #2b3f66;
-  color: #c6d5ff;
+  background: #dde6fb;
+  color: #283f8a;
 }
 
 .delivered {
@@ -33,6 +33,6 @@
 }
 
 .cancelled {
-  background: #2f444c;
-  color: #c3d3d7;
+  background: #dbe3e5;
+  color: #41555a;
 }

@@ -44,6 +44,11 @@
   font-size: 1.05rem;
 }
 
+/* White on the pale banner; the edge of a primary button keeps its shape visible. */
+.hero > a:not(:hover) {
+  background: #ffffff;
+}
+
 .bannerClick {
   cursor: pointer;
 }

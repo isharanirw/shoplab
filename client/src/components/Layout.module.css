@@ -9,7 +9,7 @@
   left: 0.5rem;
   top: -4rem;
   background: var(--color-surface);
-  color: var(--color-primary);
+  color: var(--color-link);
   font-weight: 650;
   padding: 0.5rem 0.9rem;
   border-radius: var(--radius);
@@ -25,11 +25,13 @@
 .header {
   position: relative;
   z-index: 20;
+  background: var(--color-surface);
+  box-shadow: 0 1px 0 var(--color-border);
 }
 
 .topBar {
-  background: var(--color-shade);
-  color: var(--color-muted);
+  background: var(--hero-from);
+  color: var(--color-text);
   padding: 0.35rem var(--gutter);
   font-size: var(--text-sm);
 }
@@ -50,7 +52,7 @@
   content: '';
   width: 1rem;
   height: 1rem;
-  background: #ffb454;
+  background: var(--color-accent);
   mask: var(--icon-pin) center / contain no-repeat;
 }
 
@@ -85,7 +87,7 @@
 }
 
 .brand:hover {
-  color: var(--color-primary);
+  color: var(--color-link);
 }
 
 .search {
@@ -143,7 +145,12 @@
 .account .linkButton:hover,
 .account .navLink[aria-current='page'] {
   background: var(--color-primary-soft);
-  color: var(--color-primary);
+  color: var(--color-link);
+}
+
+/* The current page also gets a bar, so it does not depend on the pale tint. */
+.account .navLink[aria-current='page'] {
+  box-shadow: inset 0 3px 0 var(--color-selected);
 }
 
 .account a[href='/cart']::before {
@@ -185,7 +192,7 @@
   background: none;
   border: 0;
   padding: 0.25rem 0.1rem;
-  color: var(--color-primary);
+  color: var(--color-link);
   text-decoration: underline;
   cursor: pointer;
 }
@@ -197,10 +204,10 @@
   left: calc(50% + 0.3rem);
   min-width: 1.25rem;
   padding: 0 0.3rem;
-  border: 2px solid var(--color-bg);
+  border: 2px solid var(--color-surface);
   border-radius: var(--radius-pill);
-  background: var(--color-primary);
-  color: var(--color-primary-text);
+  background: var(--color-selected);
+  color: var(--color-selected-text);
   font-size: 0.7rem;
   font-weight: 800;
   line-height: 1.05rem;
@@ -273,7 +280,7 @@
  * generic card shapes under a divider. The mark and cards are CSS backgrounds only.
  */
 .footer {
-  background: var(--color-shade);
+  background: var(--hero-from);
   color: var(--color-text);
   border-top: 1px solid var(--color-border);
   padding: 2.25rem var(--gutter) 1.5rem;
@@ -298,7 +305,7 @@
   height: 3rem;
   border-radius: 0.85rem;
   background: url('/art/logo-mark.svg') center / contain no-repeat;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.18);
+  box-shadow: 0 0 0 1px var(--color-border);
 }
 
 /* Generic card shapes (no real brands). */
@@ -326,7 +333,7 @@
   margin: 0;
   width: 100%;
   padding-top: 1.1rem;
-  border-top: 1px solid rgba(255, 255, 255, 0.14);
+  border-top: 1px solid var(--color-dash);
   color: var(--color-muted);
   font-size: var(--text-sm);
 }
@@ -344,7 +351,7 @@
 }
 
 .footerNav a:hover {
-  color: var(--color-primary-hover);
+  color: var(--color-link);
   text-decoration: underline;
 }
 
@@ -356,7 +363,7 @@
   width: 2.75rem;
   height: 2.75rem;
   padding: 0;
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.55);
   border: 1px solid var(--color-border-strong);
   border-radius: 50%;
   color: var(--color-text);
@@ -364,7 +371,7 @@
 }
 
 .backToTop:hover {
-  background: rgba(255, 255, 255, 0.18);
+  background: #ffffff;
 }
 
 .backToTop {
@@ -412,7 +419,7 @@
     height: auto;
     min-height: 1.875rem;
     padding-top: 1.1rem;
-    border-top: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 1px solid var(--color-dash);
     background-origin: content-box;
     background-position: right bottom;
     background-size: 12.5rem 1.875rem;
@@ -445,7 +452,8 @@
 
   .headerInner .menuButton[aria-expanded='true'] {
     background: var(--color-primary-soft);
-    color: var(--color-primary);
+    border-color: var(--color-primary-line);
+    color: var(--color-link);
   }
 
   .menuButton > span {

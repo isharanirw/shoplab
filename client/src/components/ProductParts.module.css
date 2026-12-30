@@ -65,7 +65,7 @@
 .badgeOut {
   background: var(--color-danger-bg);
   color: var(--color-danger);
-  border-color: #8f4a50;
+  border-color: var(--color-danger-line);
 }
 
 .price {

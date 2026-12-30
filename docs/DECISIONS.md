@@ -116,3 +116,8 @@ One line per notable technical decision.
 - Phase 12: each category has one colour, used behind its product pictures, on its home tile, on the product page panel and as the outline of a hovered or focused product card. The values are in `CategoryTone.module.css` and `server/src/productImages/colours.ts`; a unit test keeps them equal. Products keep their own colours and picture paths did not change.
 - Phase 12: solid red buttons and the sale tag use their own fill colours, because the danger and accent colours are now light text colours.
 - Phase 12: log in and register show the form beside a picture from 48rem; the picture is a CSS background, and phones show the form alone.
+- Phase 13 (chosen by the owner from a prototype): one light theme, Pale aqua, replaces the dark Petrol theme for everyone; there is still no theme switch. Layout, sizes, fonts, category colours and product pictures are those of Phase 12.
+- Phase 13: only colours changed, in CSS, the banner illustration, the star rating element and the promotion script. Elements, text, roles, ids, test ids, element order and focus order are the same as before.
+- Phase 13: buttons are a pale aqua fill that is too light to stand alone, so each has a darker edge (`--color-primary-line`, at least 3:1) and dark text. Links and icons use `--color-link`.
+- Phase 13: a selected or current item (page number, admin tab, delivery date, checkout step, chosen option) is marked with solid dark teal or a dark teal edge or bar (`--color-selected`), never by a pale tint alone.
+- Phase 13: fields stay near-white instead of tinted as in the prototype, because a tinted field already means read-only or disabled.

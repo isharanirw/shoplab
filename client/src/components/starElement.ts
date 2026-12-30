@@ -4,9 +4,9 @@ export const STAR_ELEMENT_TAG = 'shoplab-stars';
 
 const TEMPLATE_STYLE = `
   :host { display: inline-flex; align-items: center; gap: 0.35rem; font-size: 0.9rem; font-family: inherit; }
-  .stars { color: var(--color-star, #ffc46b); letter-spacing: 0.05em; }
-  .empty { color: var(--color-star-empty, #829ea6); }
-  .value { color: var(--color-muted, #abc4c9); }
+  .stars { color: var(--color-star, #944d00); letter-spacing: 0.05em; }
+  .empty { color: var(--color-star-empty, #687d82); }
+  .value { color: var(--color-muted, #48656b); }
 `;
 
 /** The rating widget. */

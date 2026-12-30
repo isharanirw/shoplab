@@ -23,6 +23,13 @@
   cursor: default;
 }
 
+.list .current,
+.list .current:hover {
+  background: var(--color-selected);
+  border-color: var(--color-selected);
+  color: var(--color-selected-text);
+}
+
 .ellipsis {
   padding: 0 0.25rem;
   color: var(--color-muted);

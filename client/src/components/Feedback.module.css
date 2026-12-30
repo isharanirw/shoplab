@@ -10,7 +10,7 @@
   width: 1.5rem;
   height: 1.5rem;
   border: 3px solid var(--color-disabled-line);
-  border-top-color: var(--color-primary);
+  border-top-color: var(--color-selected);
   border-radius: 50%;
   animation: spin 0.9s linear infinite;
 }
@@ -30,7 +30,7 @@
 .error {
   position: relative;
   background: var(--color-danger-bg);
-  border: 1px solid #7d4a50;
+  border: 1px solid var(--color-danger-line);
   border-left: 5px solid var(--color-danger);
   color: var(--color-danger);
   border-radius: var(--radius);
@@ -48,7 +48,7 @@
 }
 
 .skeleton {
-  background: linear-gradient(90deg, #22424d 25%, #2b4f5b 50%, #22424d 75%);
+  background: linear-gradient(90deg, var(--color-surface-alt) 25%, #e6f0f1 50%, var(--color-surface-alt) 75%);
   background-size: 200% 100%;
   animation: shimmer 1.4s ease-in-out infinite;
   border-radius: var(--radius);

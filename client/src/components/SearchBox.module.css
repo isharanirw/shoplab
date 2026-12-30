@@ -61,7 +61,8 @@
 
 .optionActive {
   background: var(--color-primary-soft);
-  color: var(--color-primary-hover);
+  box-shadow: inset 3px 0 0 var(--color-selected);
+  color: var(--color-link-hover);
 }
 
 .optionCategory {
